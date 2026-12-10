@@ -1234,10 +1234,132 @@
       color: #7f1d1d;
     }
 
+    /* Modern Game Arena */
+    .game-arena {
+      background: linear-gradient(180deg, var(--surface-soft) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hud-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hud-pill.accent {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .hud-pill.streak {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    :root[data-theme="dark"] .hud-pill.accent {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+      color: #eff6ff;
+    }
+
+    :root[data-theme="dark"] .hud-pill.streak {
+      background: #451a03;
+      border-color: #92400e;
+      color: #fde68a;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .quiz-count-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .count-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .count-pill[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .count-input {
+      width: 60px;
+      padding: 0.24rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+    }
+
     /* Quiz Game */
     .quiz-prompt-box {
-      background: var(--surface-soft);
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: 12px;
       padding: 1.15rem 1.25rem;
       margin-bottom: 1rem;
@@ -1246,10 +1368,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .quiz-term {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -1257,11 +1380,14 @@
     .quiz-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
+      gap: 0.7rem;
     }
 
     .quiz-opt {
       appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       text-align: left;
       border: 1.5px solid var(--border);
       background: var(--surface);
@@ -1270,14 +1396,29 @@
       font-size: 0.94rem;
       font-weight: 500;
       padding: 0.85rem 1rem;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
 
     .quiz-opt:hover:not(:disabled) {
       border-color: var(--primary);
       background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
     }
 
     .quiz-opt.correct {
@@ -1287,17 +1428,91 @@
       font-weight: 700;
     }
 
+    .quiz-opt.correct .opt-key {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+
     .quiz-opt.wrong {
       border-color: #dc2626;
       background: #fee2e2;
       color: #7f1d1d;
     }
 
+    .quiz-opt.wrong .opt-key {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    .quiz-feedback-line {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .quiz-feedback-line.show {
+      display: block;
+    }
+
+    .quiz-feedback-line.ok {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .quiz-feedback-line.bad {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    :root[data-theme="dark"] .quiz-feedback-line.ok {
+      background: #064e3b;
+      color: #d1fae5;
+      border-color: #10b981;
+    }
+
+    :root[data-theme="dark"] .quiz-feedback-line.bad {
+      background: #7f1d1d;
+      color: #fee2e2;
+      border-color: #ef4444;
+    }
+
     .quiz-summary {
-      background: var(--surface-soft);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .result-pct {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .result-feedback-msg {
+      margin: 0.35rem 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     :root[data-theme="dark"] .match-card.selected {
@@ -1677,7 +1892,7 @@
       <div class="game-controls">
         <div class="segmented" role="tablist" aria-label="Velg spillmodus">
           <button type="button" class="seg-btn" id="mode-match-btn" role="tab" aria-selected="true">Koble par (6 og 6)</button>
-          <button type="button" class="seg-btn" id="mode-quiz-btn" role="tab" aria-selected="false">Flervalgsquiz (10 spm)</button>
+          <button type="button" class="seg-btn" id="mode-quiz-btn" role="tab" aria-selected="false">Flervalgsquiz</button>
         </div>
 
         <div class="segmented" role="group" aria-label="Velg språkretning">
@@ -1687,12 +1902,16 @@
       </div>
 
       <!-- Modus 1: Koble par -->
-      <div id="game-match-panel">
-        <div class="game-status-bar">
-          <span id="match-progress">Koblet: 0 / 6</span>
-          <span id="match-feedback" style="color: var(--text-muted);">Velg et norsk begrep til venstre, og finn riktig betydning til høyre.</span>
+      <div id="game-match-panel" class="game-arena">
+        <div class="game-hud">
+          <div class="hud-badges">
+            <span class="hud-pill accent" id="match-progress">Koblet: 0 / 6</span>
+            <span class="hud-pill" id="match-tries">Forsøk: 0</span>
+          </div>
           <button type="button" class="btn btn-primary" id="match-new-btn">Ny runde</button>
         </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="match-progress-bar"></div></div>
+        <p id="match-feedback" style="margin: 0 0 0.85rem; font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">Velg et norsk begrep til venstre, og finn riktig betydning til høyre.</p>
         <div class="match-grid">
           <div class="match-col" id="match-left"></div>
           <div class="match-col" id="match-right"></div>
@@ -1700,12 +1919,25 @@
       </div>
 
       <!-- Modus 2: Flervalgsquiz -->
-      <div id="game-quiz-panel" hidden>
-        <div class="game-status-bar">
-          <span id="quiz-progress">Spørsmål 1 / 10</span>
-          <span id="quiz-score">Riktig: 0</span>
-          <button type="button" class="btn btn-primary" id="quiz-restart-btn">Start på nytt</button>
+      <div id="game-quiz-panel" class="game-arena" hidden>
+        <div class="quiz-count-bar">
+          <span>Antall spørsmål (1–20):</span>
+          <button type="button" class="count-pill" data-count="5" aria-pressed="false">5</button>
+          <button type="button" class="count-pill" data-count="10" aria-pressed="true">10</button>
+          <button type="button" class="count-pill" data-count="15" aria-pressed="false">15</button>
+          <button type="button" class="count-pill" data-count="20" aria-pressed="false">20</button>
+          <input type="number" id="quiz-count-input" class="count-input" min="1" max="20" value="10" aria-label="Egendefinert antall spørsmål (1 til 20)" />
         </div>
+
+        <div class="game-hud">
+          <div class="hud-badges">
+            <span class="hud-pill accent" id="quiz-progress">Spørsmål 1 / 10</span>
+            <span class="hud-pill" id="quiz-score">Poeng: 0</span>
+            <span class="hud-pill streak" id="quiz-streak">Serie: 0</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="quiz-restart-btn">Ny runde</button>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="quiz-progress-bar"></div></div>
         <div id="quiz-stage"></div>
       </div>
     </section>
@@ -2832,14 +3064,26 @@
       const leftEl = document.getElementById("match-left");
       const rightEl = document.getElementById("match-right");
       const progressEl = document.getElementById("match-progress");
+      const triesEl = document.getElementById("match-tries");
+      const barEl = document.getElementById("match-progress-bar");
       const feedbackEl = document.getElementById("match-feedback");
       const dir = getTargetDir();
 
       progressEl.textContent = `Koblet: ${matchedSet.size} / ${matchItems.length}`;
+      triesEl.textContent = `Forsøk: ${matchTries}`;
+      barEl.style.width = `${Math.round((matchedSet.size / matchItems.length) * 100)}%`;
+
       if (matchedSet.size === matchItems.length) {
-        feedbackEl.textContent = `Fullført på ${matchTries} forsøk. Trykk «Ny runde» for 6 nye begreper.`;
+        const acc = Math.round((matchItems.length / Math.max(1, matchTries)) * 100);
+        let msg = `Fullført på ${matchTries} forsøk (${acc} % treffsikkerhet).`;
+        if (acc === 100) msg += " Perfekt runde!";
+        else if (acc >= 75) msg += " Veldig bra jobbet!";
+        else msg += " Prøv en runde til for å bli enda sikrere.";
+        feedbackEl.textContent = msg;
+        feedbackEl.style.color = "#16a34a";
       } else {
         feedbackEl.textContent = "Velg et norsk begrep til venstre, og finn riktig betydning til høyre.";
+        feedbackEl.style.color = "var(--text-muted)";
       }
 
       leftEl.innerHTML = matchItems
@@ -2890,14 +3134,45 @@
     document.getElementById("match-new-btn").addEventListener("click", startMatchRound);
 
     // --- Quiz Game State ---
+    let quizCount = 10;
     let quizQuestions = [];
     let quizIndex = 0;
     let quizScore = 0;
+    let quizPoints = 0;
+    let quizStreak = 0;
+    let quizBestStreak = 0;
     let quizMissed = [];
     let quizAnswered = false;
 
+    const quizCountInput = document.getElementById("quiz-count-input");
+    const countPills = document.querySelectorAll(".count-pill");
+
+    function setQuizCount(val) {
+      const clamped = Math.max(1, Math.min(20, Number(val) || 10));
+      quizCount = clamped;
+      quizCountInput.value = String(clamped);
+      countPills.forEach((p) => {
+        p.setAttribute("aria-pressed", String(Number(p.dataset.count) === clamped));
+      });
+      if (gameMode === "quiz") {
+        startQuiz();
+      }
+    }
+
+    countPills.forEach((pill) => {
+      pill.addEventListener("click", () => setQuizCount(pill.dataset.count));
+    });
+    quizCountInput.addEventListener("change", () => setQuizCount(quizCountInput.value));
+
+    function getResultFeedback(pct) {
+      if (pct >= 90) return "Strålende jobbet! Du har veldig god kontroll på begrepene i kapitlet.";
+      if (pct >= 70) return "Veldig bra! Du kan de fleste begrepene, og med litt øving på de siste sitter alt.";
+      if (pct >= 40) return "God innsats! Du er godt i gang – ta en runde til eller se gjennom ordlisten.";
+      return "Fin start! Øv litt med ordlisten eller «Koble par» først, og prøv quizen på nytt.";
+    }
+
     function startQuiz() {
-      const pool = shuffleArr(TOPIC_GLOSSARY).slice(0, 10);
+      const pool = shuffleArr(TOPIC_GLOSSARY).slice(0, Math.min(quizCount, TOPIC_GLOSSARY.length));
       quizQuestions = pool.map((item) => {
         const distractors = shuffleArr(TOPIC_GLOSSARY.filter((x) => x.term !== item.term)).slice(0, 3);
         const options = shuffleArr([item, ...distractors]);
@@ -2905,6 +3180,9 @@
       });
       quizIndex = 0;
       quizScore = 0;
+      quizPoints = 0;
+      quizStreak = 0;
+      quizBestStreak = 0;
       quizMissed = [];
       quizAnswered = false;
       renderQuizQuestion();
@@ -2913,23 +3191,41 @@
     function renderQuizQuestion() {
       const progressEl = document.getElementById("quiz-progress");
       const scoreEl = document.getElementById("quiz-score");
+      const streakEl = document.getElementById("quiz-streak");
+      const barEl = document.getElementById("quiz-progress-bar");
       const stageEl = document.getElementById("quiz-stage");
       const dir = getTargetDir();
 
-      scoreEl.textContent = `Riktig: ${quizScore}`;
+      scoreEl.textContent = `Poeng: ${quizPoints} (${quizScore} riktig)`;
+      streakEl.textContent = `Serie: ${quizStreak}`;
+      barEl.style.width = `${Math.round((quizIndex / quizQuestions.length) * 100)}%`;
 
       if (quizIndex >= quizQuestions.length) {
         progressEl.textContent = `Ferdig (${quizQuestions.length} / ${quizQuestions.length})`;
+        barEl.style.width = "100%";
+        const pct = Math.round((quizScore / quizQuestions.length) * 100);
+        const feedbackMsg = getResultFeedback(pct);
+
         const missedHtml = quizMissed.length === 0
-          ? `<p style="margin: 0.5rem 0 0; color: #16a34a; font-weight: 700;">Alt riktig! Du kan alle disse begrepene.</p>`
-          : `<p style="margin: 0.75rem 0 0.5rem; font-weight: 700;">Begreper du bør øve litt ekstra på:</p>
+          ? `<p style="margin: 0.5rem 0 0; color: #16a34a; font-weight: 700;">Alt riktig! Du bommet ikke på noen begreper i denne runden.</p>`
+          : `<p style="margin: 0.75rem 0 0.5rem; font-weight: 700;">Begreper du bør øve litt ekstra på (${quizMissed.length}):</p>
              <ul class="clean-list" style="margin: 0;">
                ${quizMissed.map((m) => `<li><strong>${escapeHtml(m.term)}</strong> – <span dir="${dir}">${escapeHtml(getTargetText(m))}</span></li>`).join("")}
              </ul>`;
 
         stageEl.innerHTML = `
           <div class="quiz-summary">
-            <h3 style="margin: 0 0 0.35rem;">Resultat: ${quizScore} av ${quizQuestions.length} riktig</h3>
+            <div class="result-header">
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Resultat</div>
+                <h3 style="margin: 0.15rem 0 0;">${quizScore} av ${quizQuestions.length} riktig · ${quizPoints} poeng</h3>
+                <p class="result-feedback-msg">${escapeHtml(feedbackMsg)}</p>
+              </div>
+              <div style="text-align: right;">
+                <div class="result-pct">${pct} %</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">Beste serie: ${quizBestStreak}</div>
+              </div>
+            </div>
             ${missedHtml}
           </div>
         `;
@@ -2938,6 +3234,7 @@
 
       progressEl.textContent = `Spørsmål ${quizIndex + 1} / ${quizQuestions.length}`;
       const q = quizQuestions[quizIndex];
+      const letters = ["A", "B", "C", "D"];
 
       stageEl.innerHTML = `
         <div class="quiz-prompt-box">
@@ -2951,10 +3248,11 @@
           ${q.options
             .map(
               (opt, idx) =>
-                `<button type="button" class="quiz-opt" dir="${dir}" data-opt="${idx}">${escapeHtml(getTargetText(opt))}</button>`
+                `<button type="button" class="quiz-opt" dir="${dir}" data-opt="${idx}"><span class="opt-key">${letters[idx]}</span><span>${escapeHtml(getTargetText(opt))}</span></button>`
             )
             .join("")}
         </div>
+        <div id="quiz-feedback-line" class="quiz-feedback-line"></div>
         <div style="margin-top: 0.9rem; display: flex; justify-content: flex-end;">
           <button type="button" class="btn btn-primary" id="quiz-next-btn" hidden>Neste spørsmål</button>
         </div>
@@ -2979,14 +3277,25 @@
           }
         });
 
+        const fbLine = document.getElementById("quiz-feedback-line");
         if (isCorrect) {
           quizScore++;
+          quizStreak++;
+          if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
+          const gained = 10 + Math.min(10, (quizStreak - 1) * 2);
+          quizPoints += gained;
+          fbLine.textContent = `Riktig! +${gained} poeng${quizStreak > 1 ? ` (${quizStreak} på rad)` : ""}`;
+          fbLine.className = "quiz-feedback-line show ok";
         } else {
+          quizStreak = 0;
           optBtn.classList.add("wrong");
           quizMissed.push(q.item);
+          fbLine.textContent = "Ikke helt – riktig svar er markert i grønt.";
+          fbLine.className = "quiz-feedback-line show bad";
         }
 
-        document.getElementById("quiz-score").textContent = `Riktig: ${quizScore}`;
+        document.getElementById("quiz-score").textContent = `Poeng: ${quizPoints} (${quizScore} riktig)`;
+        document.getElementById("quiz-streak").textContent = `Serie: ${quizStreak}`;
         const nextBtn = document.getElementById("quiz-next-btn");
         nextBtn.hidden = false;
         nextBtn.textContent = quizIndex + 1 === quizQuestions.length ? "Se resultat" : "Neste spørsmål";
