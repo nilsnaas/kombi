@@ -330,13 +330,115 @@
       color: #fff;
     }
 
-    /* Main Layout */
-    .container {
-      max-width: 1120px;
+    /* Main App Shell: Left Sidebar + Reading Column */
+    .layout-shell {
+      max-width: 1160px;
       margin: 1.25rem auto 4rem;
       padding: 0 1rem;
       display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: 1.5rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 128px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 0.65rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.55rem;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.48rem 0.65rem;
+      border-radius: 8px;
+      line-height: 1.35;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sidebar-link:hover {
+      background: var(--surface-soft);
+    }
+
+    .sidebar-link.active {
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    :root[data-theme="dark"] .sidebar-link.active {
+      background: #1e3a8a;
+      color: #eff6ff;
+    }
+
+    .sidebar-page {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.45rem 0.5rem;
+    }
+
+    .content-col {
+      display: grid;
+      gap: 1.35rem;
+      min-width: 0;
+    }
+
+    .scroll-anchor {
+      scroll-margin-top: 132px;
+    }
+
+    @media (max-width: 920px) {
+      .layout-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .sidebar-link {
+        border: 1px solid var(--border);
+        padding: 0.38rem 0.7rem;
+      }
+      .sidebar-divider {
+        display: none;
+      }
     }
 
     .notice-banner {
@@ -681,28 +783,45 @@
       margin-bottom: 0.3rem;
     }
 
-    /* Clickable Words */
+    /* Clickable Words – natural inline typography */
     .word-btn {
       appearance: none;
+      display: inline;
       border: none;
       background: transparent;
       font: inherit;
+      line-height: inherit;
+      letter-spacing: normal;
+      word-spacing: normal;
+      text-align: inherit;
       color: inherit;
-      padding: 0 1px;
+      padding: 0;
       margin: 0;
       cursor: pointer;
-      border-radius: 4px;
+      border-radius: 3px;
+      vertical-align: baseline;
       transition: background 0.12s ease, color 0.12s ease;
     }
 
     .word-btn.has-glossary {
-      border-bottom: 2px dotted #93c5fd;
+      text-decoration: underline dotted #60a5fa;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
     }
 
     .word-btn:hover,
     .word-btn.active {
       background: var(--primary-soft);
       color: #1e3a8a;
+    }
+
+    .no-text,
+    .no-list {
+      line-height: 1.75;
+      letter-spacing: normal;
+      word-spacing: normal;
+      max-width: 68ch;
+      margin-top: 0;
     }
 
     ul.clean-list {
@@ -1254,108 +1373,142 @@
     </div>
   </header>
 
-  <main class="container">
-    <div class="notice-banner">
-      <div>
-        <strong>Slik bruker du siden:</strong> Velg språket ditt øverst. Trykk på et <u>enkeltord</u> for å se oversettelse, eller trykk <strong>«Oversett»</strong> under et avsnitt. Skriv nye ord og svar på oppgave 1–6 i <strong>skriveboka di</strong>.
-      </div>
-      <nav class="page-nav" aria-label="Hopp til side">
-        <a href="#side-38">Side 38–39</a>
-        <a href="#side-40">Side 40 + Oppgaver</a>
-        <a href="#side-41">Side 41 (Oppsummering)</a>
-        <a href="#ordliste">Ordliste (begreper)</a>
-        <a href="#spill">Øv på begrepene</a>
+  <div class="layout-shell">
+    <!-- LEFT SIDEBAR MENU -->
+    <aside class="sidebar" aria-label="Innholdsmeny">
+      <div class="sidebar-title">Innhold i kapitlet</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" href="#side-38">
+          <span>Samfunnet må hjelpe innbyggerne sine</span>
+          <span class="sidebar-page">s. 38</span>
+        </a>
+        <a class="sidebar-link" href="#fakta">
+          <span>Fakta hjelper oss å forstå lovbrytere</span>
+          <span class="sidebar-page">s. 38</span>
+        </a>
+        <a class="sidebar-link" href="#side-39">
+          <span>Bilder fra fengsel</span>
+          <span class="sidebar-page">s. 39</span>
+        </a>
+        <a class="sidebar-link" href="#side-40">
+          <span>Samfunnet må hjelpe på flere måter</span>
+          <span class="sidebar-page">s. 40</span>
+        </a>
+        <a class="sidebar-link" href="#oppgaver">
+          <span>Oppgaver 1–6</span>
+          <span class="sidebar-page">s. 40</span>
+        </a>
+        <a class="sidebar-link" href="#side-41">
+          <span>Vi oppsummerer kapittelet</span>
+          <span class="sidebar-page">s. 41</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <a class="sidebar-link" href="#ordliste">
+          <span>Ordliste (begreper)</span>
+        </a>
+        <a class="sidebar-link" href="#spill">
+          <span>Øv på begrepene</span>
+        </a>
       </nav>
-    </div>
+    </aside>
 
-    <!-- OPPSLAG 1: SIDE 38–39 (som i boka) -->
-    <section id="side-38" class="book-spread" aria-labelledby="h-side-38">
-      <!-- Side 38 (venstre) -->
-      <div class="book-page book-page-left">
+    <main class="content-col">
+      <div class="notice-banner">
         <div>
-          <h2 id="h-side-38" class="book-heading">Samfunnet må hjelpe innbyggerne sine</h2>
+          <strong>Slik bruker du siden:</strong> Velg språket ditt øverst. Trykk på et <u>enkeltord</u> for å se oversettelse, eller trykk <strong>«Oversett»</strong> under et avsnitt. Skriv nye ord og svar på oppgave 1–6 i <strong>skriveboka di</strong>.
+        </div>
+      </div>
 
-          <div class="t-block" data-block="p1">
-            <p class="no-text"></p>
-            <div class="t-block-header">
-              <button type="button" class="mini-btn speak-btn">Les opp</button>
-              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
-            </div>
-            <div class="translation-box"></div>
+      <!-- SIDE 38 -->
+      <section id="side-38" class="card scroll-anchor" aria-labelledby="h-side-38">
+        <div class="page-header">
+          <h2 id="h-side-38" class="book-heading" style="margin: 0;">Samfunnet må hjelpe innbyggerne sine</h2>
+          <span class="page-tag">Side 38</span>
+        </div>
+
+        <div class="t-block" data-block="p1">
+          <p class="no-text"></p>
+          <div class="t-block-header">
+            <button type="button" class="mini-btn speak-btn">Les opp</button>
+            <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+          </div>
+          <div class="translation-box"></div>
+        </div>
+
+        <div class="book-p38-middle">
+          <div class="book-photo-box" aria-label="Bilde på side 38 i heftet">
+            <img src="images/img-38-yard.jpg" alt="Luftegård i et fengsel med gjerde og sollys" loading="lazy" />
+            <div class="book-photo-caption">Luftegård i et fengsel (s. 38)</div>
           </div>
 
-          <div class="book-p38-middle">
-            <div class="book-photo-box" aria-label="Bilde på side 38 i heftet">
-              <img src="images/img-38-yard.jpg" alt="Luftegård i et fengsel med gjerde og sollys" loading="lazy" />
-              <div class="book-photo-caption">Luftegård i et fengsel (s. 38)</div>
-            </div>
-
-            <div>
-              <div class="t-block" data-block="p2">
-                <p class="no-text"></p>
-                <div class="t-block-header">
-                  <button type="button" class="mini-btn speak-btn">Les opp</button>
-                  <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
-                </div>
-                <div class="translation-box"></div>
+          <div>
+            <div class="t-block" data-block="p2">
+              <p class="no-text"></p>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
               </div>
+              <div class="translation-box"></div>
+            </div>
 
-              <div class="t-block" data-block="p3">
-                <p class="no-text"></p>
-                <div class="t-block-header">
-                  <button type="button" class="mini-btn speak-btn">Les opp</button>
-                  <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
-                </div>
-                <div class="translation-box"></div>
+            <div class="t-block" data-block="p3">
+              <p class="no-text"></p>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
               </div>
+              <div class="translation-box"></div>
             </div>
           </div>
+        </div>
 
-          <h3 class="book-subheading">Fakta hjelper oss å forstå lovbrytere</h3>
+        <h3 id="fakta" class="book-subheading scroll-anchor">Fakta hjelper oss å forstå lovbrytere</h3>
 
-          <div class="t-block" data-block="p4">
-            <p class="no-text"></p>
-            <div class="t-block-header">
-              <button type="button" class="mini-btn speak-btn">Les opp</button>
-              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
-            </div>
-            <div class="translation-box"></div>
+        <div class="t-block" data-block="p4">
+          <p class="no-text"></p>
+          <div class="t-block-header">
+            <button type="button" class="mini-btn speak-btn">Les opp</button>
+            <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
           </div>
+          <div class="translation-box"></div>
+        </div>
 
-          <div class="t-block" data-block="facts">
-            <ul class="clean-list no-list"></ul>
-            <div class="t-block-header">
-              <button type="button" class="mini-btn speak-btn">Les opp</button>
-              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
-            </div>
-            <div class="translation-box"></div>
+        <div class="t-block" data-block="facts">
+          <ul class="clean-list no-list"></ul>
+          <div class="t-block-header">
+            <button type="button" class="mini-btn speak-btn">Les opp</button>
+            <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
           </div>
+          <div class="translation-box"></div>
         </div>
 
         <footer class="book-footer">
           <span class="book-footer-num">38</span>
           <span>2 Et godt samfunn • Samfunnet må hjelpe innbyggerne sine</span>
         </footer>
-      </div>
+      </section>
 
-      <!-- Side 39 (høyre – bildeside i boka) -->
-      <div class="book-page">
-        <div>
-          <div class="book-p39-grid" aria-label="Bilder på side 39 i heftet">
-            <div class="book-photo-box">
-              <img src="images/img-39-workshop.jpg" alt="Snekkerverksted i fengsel med instruktør og innsatt" loading="lazy" />
-              <div class="book-photo-caption"><strong>Snekkerverksted (s. 39):</strong> Jobbtrening og opplæring i fengsel.</div>
-            </div>
+      <!-- SIDE 39 (BILDESIDE) -->
+      <section id="side-39" class="card scroll-anchor" aria-labelledby="h-side-39">
+        <div class="page-header">
+          <h2 id="h-side-39" class="book-heading" style="margin: 0;">Bilder fra fengsel</h2>
+          <span class="page-tag">Side 39</span>
+        </div>
 
-            <div class="book-photo-box">
-              <img src="images/img-39-classroom.jpg" alt="Undervisning i gruppe med tavle" loading="lazy" />
-              <div class="book-photo-caption"><strong>Undervisning (s. 39):</strong> Opplæring i gruppe.</div>
-            </div>
+        <div class="book-p39-grid" aria-label="Bilder på side 39 i heftet">
+          <div class="book-photo-box">
+            <img src="images/img-39-workshop.jpg" alt="Snekkerverksted i fengsel med instruktør og innsatt" loading="lazy" />
+            <div class="book-photo-caption"><strong>Snekkerverksted (s. 39):</strong> Jobbtrening og opplæring i fengsel.</div>
+          </div>
 
-            <div class="book-photo-box">
-              <img src="images/img-39-shop.jpg" alt="Fengselsbutikk med varer laget av innsatte" loading="lazy" />
-              <div class="book-photo-caption"><strong>Fengselsbutikk (s. 39):</strong> Salg av varer de har laget.</div>
-            </div>
+          <div class="book-photo-box">
+            <img src="images/img-39-classroom.jpg" alt="Undervisning i gruppe med tavle" loading="lazy" />
+            <div class="book-photo-caption"><strong>Undervisning (s. 39):</strong> Opplæring i gruppe.</div>
+          </div>
+
+          <div class="book-photo-box">
+            <img src="images/img-39-shop.jpg" alt="Fengselsbutikk med varer laget av innsatte" loading="lazy" />
+            <div class="book-photo-caption"><strong>Fengselsbutikk (s. 39):</strong> Salg av varer de har laget.</div>
           </div>
         </div>
 
@@ -1363,99 +1516,97 @@
           <span>2 Et godt samfunn • Samfunnet må hjelpe innbyggerne sine</span>
           <span class="book-footer-num">39</span>
         </footer>
-      </div>
-    </section>
+      </section>
 
-    <!-- OPPSLAG 2: SIDE 40–41 (som i boka) -->
-    <div class="book-spread">
-      <!-- Side 40 (venstre) -->
-      <section id="side-40" class="book-page book-page-left" aria-labelledby="h-side-40">
-        <div>
-          <h2 id="h-side-40" class="book-heading">Samfunnet må hjelpe på flere måter</h2>
+      <!-- SIDE 40 -->
+      <section id="side-40" class="card scroll-anchor" aria-labelledby="h-side-40">
+        <div class="page-header">
+          <h2 id="h-side-40" class="book-heading" style="margin: 0;">Samfunnet må hjelpe på flere måter</h2>
+          <span class="page-tag">Side 40</span>
+        </div>
 
-          <div class="t-block" data-block="p5">
-            <p class="no-text"></p>
+        <div class="t-block" data-block="p5">
+          <p class="no-text"></p>
+          <div class="t-block-header">
+            <button type="button" class="mini-btn speak-btn">Les opp</button>
+            <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+          </div>
+          <div class="translation-box"></div>
+        </div>
+
+        <div class="t-block" data-block="ways">
+          <ul class="clean-list no-list"></ul>
+          <div class="t-block-header">
+            <button type="button" class="mini-btn speak-btn">Les opp</button>
+            <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+          </div>
+          <div class="translation-box"></div>
+        </div>
+
+        <div id="oppgaver" class="oppgaver-top scroll-anchor">
+          <span class="oppgaver-qmark">?</span>
+          <span class="oppgaver-label">OPPGAVER</span>
+          <span class="oppgaver-rule"></span>
+          <span class="notebook-reminder">Skriv svarene i skriveboka</span>
+        </div>
+
+        <div class="tasks-box" style="margin-top: 0;">
+          <div class="task-group-title" style="margin-top: 0;">Let i teksten</div>
+
+          <div class="task-item t-block" data-block="q1">
+            <div class="no-text"></div>
             <div class="t-block-header">
               <button type="button" class="mini-btn speak-btn">Les opp</button>
-              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
             </div>
             <div class="translation-box"></div>
           </div>
 
-          <div class="t-block" data-block="ways">
-            <ul class="clean-list no-list"></ul>
+          <div class="task-item t-block" data-block="q2">
+            <div class="no-text"></div>
             <div class="t-block-header">
               <button type="button" class="mini-btn speak-btn">Les opp</button>
-              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
             </div>
             <div class="translation-box"></div>
           </div>
 
-          <div class="oppgaver-top">
-            <span class="oppgaver-qmark">?</span>
-            <span class="oppgaver-label">OPPGAVER</span>
-            <span class="oppgaver-rule"></span>
-            <span class="notebook-reminder">Skriv svarene i skriveboka</span>
+          <div class="task-item t-block" data-block="q3">
+            <div class="no-text"></div>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+            </div>
+            <div class="translation-box"></div>
           </div>
 
-          <div class="tasks-box" style="margin-top: 0;">
-            <div class="task-group-title" style="margin-top: 0;">Let i teksten</div>
+          <div class="task-group-title">Snakk sammen</div>
 
-            <div class="task-item t-block" data-block="q1">
-              <div class="no-text"></div>
-              <div class="t-block-header">
-                <button type="button" class="mini-btn speak-btn">Les opp</button>
-                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
-              </div>
-              <div class="translation-box"></div>
+          <div class="task-item t-block" data-block="q4">
+            <div class="no-text"></div>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
             </div>
+            <div class="translation-box"></div>
+          </div>
 
-            <div class="task-item t-block" data-block="q2">
-              <div class="no-text"></div>
-              <div class="t-block-header">
-                <button type="button" class="mini-btn speak-btn">Les opp</button>
-                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
-              </div>
-              <div class="translation-box"></div>
+          <div class="task-item t-block" data-block="q5">
+            <div class="no-text"></div>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
             </div>
+            <div class="translation-box"></div>
+          </div>
 
-            <div class="task-item t-block" data-block="q3">
-              <div class="no-text"></div>
-              <div class="t-block-header">
-                <button type="button" class="mini-btn speak-btn">Les opp</button>
-                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
-              </div>
-              <div class="translation-box"></div>
+          <div class="task-item t-block" data-block="q6">
+            <div class="no-text"></div>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
             </div>
-
-            <div class="task-group-title">Snakk sammen</div>
-
-            <div class="task-item t-block" data-block="q4">
-              <div class="no-text"></div>
-              <div class="t-block-header">
-                <button type="button" class="mini-btn speak-btn">Les opp</button>
-                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
-              </div>
-              <div class="translation-box"></div>
-            </div>
-
-            <div class="task-item t-block" data-block="q5">
-              <div class="no-text"></div>
-              <div class="t-block-header">
-                <button type="button" class="mini-btn speak-btn">Les opp</button>
-                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
-              </div>
-              <div class="translation-box"></div>
-            </div>
-
-            <div class="task-item t-block" data-block="q6">
-              <div class="no-text"></div>
-              <div class="t-block-header">
-                <button type="button" class="mini-btn speak-btn">Les opp</button>
-                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
-              </div>
-              <div class="translation-box"></div>
-            </div>
+            <div class="translation-box"></div>
           </div>
         </div>
 
@@ -1465,19 +1616,20 @@
         </footer>
       </section>
 
-      <!-- Side 41 (høyre) -->
-      <section id="side-41" class="book-page book-page-summary" aria-labelledby="h-side-41">
-        <div>
-          <h2 id="h-side-41" class="book-heading">Vi oppsummerer kapittelet</h2>
+      <!-- SIDE 41 -->
+      <section id="side-41" class="card book-page-summary scroll-anchor" aria-labelledby="h-side-41">
+        <div class="page-header">
+          <h2 id="h-side-41" class="book-heading" style="margin: 0;">Vi oppsummerer kapittelet</h2>
+          <span class="page-tag">Side 41</span>
+        </div>
 
-          <div class="t-block" data-block="summary">
-            <ul class="clean-list no-list"></ul>
-            <div class="t-block-header">
-              <button type="button" class="mini-btn speak-btn">Les opp</button>
-              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
-            </div>
-            <div class="translation-box"></div>
+        <div class="t-block" data-block="summary">
+          <ul class="clean-list no-list"></ul>
+          <div class="t-block-header">
+            <button type="button" class="mini-btn speak-btn">Les opp</button>
+            <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
           </div>
+          <div class="translation-box"></div>
         </div>
 
         <footer class="book-footer">
@@ -1485,10 +1637,9 @@
           <span class="book-footer-num">41</span>
         </footer>
       </section>
-    </div>
 
     <!-- ORDLISTE (BEGREPER) -->
-    <section id="ordliste" class="card" aria-labelledby="h-ordliste">
+    <section id="ordliste" class="card scroll-anchor" aria-labelledby="h-ordliste">
       <div class="page-header">
         <h2 id="h-ordliste">Ordliste – viktige begreper i temaet</h2>
         <span class="page-tag">Ordliste</span>
@@ -1516,7 +1667,7 @@
     </section>
 
     <!-- ØV PÅ BEGREPENE (SPILL) -->
-    <section id="spill" class="card" aria-labelledby="h-spill">
+    <section id="spill" class="card scroll-anchor" aria-labelledby="h-spill">
       <div class="page-header">
         <h2 id="h-spill">Øv på begrepene</h2>
         <span class="page-tag">Interaktiv øving</span>
@@ -1558,6 +1709,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- Floating Word Translation Card -->
   <div id="word-popover" class="word-popover" role="status" aria-live="polite">
@@ -2859,6 +3011,29 @@
     function refreshGameLanguage() {
       if (matchItems.length > 0) renderMatchBoard();
       if (quizQuestions.length > 0) renderQuizQuestion();
+    }
+
+    // Sidebar active section highlight on scroll
+    const sidebarLinks = Array.from(document.querySelectorAll(".sidebar-link"));
+    const anchorTargets = sidebarLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && anchorTargets.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              sidebarLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -65% 0px" }
+      );
+      anchorTargets.forEach((el) => observer.observe(el));
     }
 
     // Init
