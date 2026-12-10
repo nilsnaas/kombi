@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Et godt samfunn (s. 38–41) – Lesestøtte og oversettelse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --text: #18212f;
+      --text-muted: #526075;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-hover: #1e40af;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #d8e0ea;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --font-scale: 1;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: #1e3a8a;
+      --primary-hover: #2563eb;
+      --accent: #14b8a6;
+      --accent-soft: #134e4a;
+      --border: #293548;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    :root[data-theme="dark"] .topbar {
+      background: rgba(17, 24, 39, 0.94);
+    }
+
+    :root[data-theme="dark"] .btn-accent {
+      color: #ccfbf1;
+      border-color: #115e59;
+    }
+
+    :root[data-theme="dark"] .btn-accent:hover {
+      background: #115e59;
+    }
+
+    :root[data-theme="dark"] .notice-banner {
+      background: #172554;
+      border-color: #1e40af;
+      color: #e2e8f0;
+    }
+
+    :root[data-theme="dark"] .notice-banner strong {
+      color: #93c5fd;
+    }
+
+    :root[data-theme="dark"] h2,
+    :root[data-theme="dark"] h3,
+    :root[data-theme="dark"] .stat-num,
+    :root[data-theme="dark"] .pillar-title,
+    :root[data-theme="dark"] .glossary-term {
+      color: #f8fafc;
+    }
+
+    :root[data-theme="dark"] .t-block {
+      background: #162032;
+      border-color: #293548;
+    }
+
+    :root[data-theme="dark"] .translation-box {
+      background: #064e3b;
+      border-color: #065f46;
+      color: #d1fae5;
+    }
+
+    :root[data-theme="dark"] .translation-lang-tag {
+      background: #065f46;
+      color: #a7f3d0;
+    }
+
+    :root[data-theme="dark"] .key-callout {
+      background: #162032;
+      border-color: #293548;
+      border-left-color: #3b82f6;
+    }
+
+    :root[data-theme="dark"] .key-callout-title {
+      color: #93c5fd;
+    }
+
+    :root[data-theme="dark"] .key-points li,
+    :root[data-theme="dark"] .pillar-text,
+    :root[data-theme="dark"] .glossary-def {
+      color: #cbd5e1;
+    }
+
+    :root[data-theme="dark"] .stat-tile,
+    :root[data-theme="dark"] .pillar-card,
+    :root[data-theme="dark"] .glossary-search {
+      background: #162032;
+      border-color: #293548;
+    }
+
+    :root[data-theme="dark"] .pillar-icon {
+      background: #1e293b;
+      border-color: #334155;
+      color: #93c5fd;
+    }
+
+    :root[data-theme="dark"] .tasks-box {
+      background: #1e1b14;
+      border-color: #78350f;
+    }
+
+    :root[data-theme="dark"] .tasks-title,
+    :root[data-theme="dark"] .task-group-title {
+      color: #fcd34d;
+    }
+
+    :root[data-theme="dark"] .notebook-reminder {
+      background: #451a03;
+      color: #fde68a;
+      border-color: #92400e;
+    }
+
+    :root[data-theme="dark"] .task-item {
+      background: #162032;
+      border-color: #451a03;
+    }
+
+    :root[data-theme="dark"] .glossary-table th {
+      background: #162032;
+      color: #cbd5e1;
+    }
+
+    :root[data-theme="dark"] .glossary-table td {
+      border-bottom-color: #1e293b;
+    }
+
+    :root[data-theme="dark"] .glossary-trans {
+      color: #6ee7b7;
+    }
+
+    :root[data-theme="dark"] .word-btn:hover,
+    :root[data-theme="dark"] .word-btn.active {
+      background: #1e3a8a;
+      color: #eff6ff;
+    }
+
+    :root[data-theme="dark"] dialog.wordlist-dialog {
+      background: #111827;
+      color: #f1f5f9;
+      border-color: #293548;
+    }
+
+    :root[data-theme="dark"] .saved-word-row {
+      border-bottom-color: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: calc(17px * var(--font-scale));
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .stat-num, .pillar-title {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chapter-badge {
+      background: #3b1d7a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #b7c4d6;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    .btn-accent:hover {
+      background: #b5f5ec;
+    }
+
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .lang-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-pill:hover {
+      background: var(--surface-soft);
+    }
+
+    .lang-pill[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 1.25rem auto 4rem;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .notice-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .notice-banner strong {
+      color: #1e3a8a;
+    }
+
+    .page-nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .page-nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .page-nav a:hover {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    /* Textbook Spread & Page Styling */
+    .book-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .book-page {
+      padding: 1.75rem 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: var(--surface);
+    }
+
+    .book-page-left {
+      border-right: 1px solid var(--border);
+    }
+
+    .book-page-summary {
+      background: #f7f3ea;
+      border-left: 4px solid #dfd5c0;
+    }
+
+    :root[data-theme="dark"] .book-page-summary {
+      background: #171b24;
+      border-left-color: #3b362b;
+    }
+
+    .book-heading {
+      margin: 0 0 0.85rem;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #2d246e;
+      line-height: 1.25;
+    }
+
+    .book-subheading {
+      margin: 1.35rem 0 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    :root[data-theme="dark"] .book-heading {
+      color: #c7d2fe;
+    }
+
+    :root[data-theme="dark"] .book-subheading {
+      color: #e2e8f0;
+    }
+
+    .book-p38-middle {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1rem;
+      align-items: start;
+      margin: 0.6rem 0;
+    }
+
+    .book-photo-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-photo-box svg,
+    .book-photo-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .book-photo-caption {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .book-p39-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .book-p39-grid .book-photo-box:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .book-footer {
+      margin-top: 1.5rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      gap: 0.5rem;
+    }
+
+    .book-footer-num {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Textbook ? OPPGAVER header */
+    .oppgaver-top {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 1.35rem 0 0.65rem;
+    }
+
+    .oppgaver-qmark {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: #2d246e;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .oppgaver-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .oppgaver-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .book-spread {
+        grid-template-columns: 1fr;
+      }
+      .book-page-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .book-p38-middle {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero-banner,
+      .split-visual {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--surface-soft);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #1e1b4b;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 1.6rem 0 0.75rem;
+      font-size: 1.2rem;
+      color: #1e293b;
+    }
+
+    /* Translatable Block */
+    .t-block {
+      margin-bottom: 1.1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: #fafbfd;
+      border: 1px solid #e6ecf3;
+    }
+
+    .t-block-header {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .mini-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .mini-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .translation-box {
+      margin-top: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      color: #14532d;
+      font-size: 0.96em;
+      display: none;
+    }
+
+    .translation-box.open {
+      display: block;
+    }
+
+    .translation-box[dir="rtl"] {
+      text-align: right;
+      font-size: 1.05em;
+    }
+
+    .translation-lang-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #166534;
+      background: #dcfce7;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Clickable Words */
+    .word-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      padding: 0 1px;
+      margin: 0;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .word-btn.has-glossary {
+      border-bottom: 2px dotted #93c5fd;
+    }
+
+    .word-btn:hover,
+    .word-btn.active {
+      background: var(--primary-soft);
+      color: #1e3a8a;
+    }
+
+    ul.clean-list {
+      margin: 0.4rem 0 0.2rem;
+      padding-left: 1.25rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* Tasks Box (p. 40) */
+    .tasks-box {
+      margin-top: 1.5rem;
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .tasks-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tasks-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .notebook-reminder {
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .task-group-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #78350f;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .task-item {
+      background: #fff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Word Popover / Floating Card */
+    .word-popover {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, calc(100vw - 1.5rem));
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35);
+      z-index: 60;
+      display: none;
+    }
+
+    .word-popover.open {
+      display: block;
+      animation: slideUp 0.16s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .popover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .popover-word {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .popover-translation {
+      margin: 0.35rem 0 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #86efac;
+    }
+
+    .popover-translation[dir="rtl"] {
+      text-align: right;
+      font-size: 1.22rem;
+    }
+
+    .popover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .popover-btn {
+      appearance: none;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .popover-btn:hover {
+      background: #334155;
+    }
+
+    .popover-btn.save {
+      background: #0f766e;
+      border-color: #14b8a6;
+    }
+
+    .popover-btn.save:hover {
+      background: #115e59;
+    }
+
+    .close-x {
+      appearance: none;
+      border: none;
+      background: #1e293b;
+      color: #cbd5e1;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .close-x:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    /* Wordlist Modal / Dialog */
+    dialog.wordlist-dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0;
+      width: min(620px, calc(100vw - 1.5rem));
+      max-height: 82vh;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    dialog.wordlist-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-soft);
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .dialog-body {
+      padding: 1.1rem 1.25rem;
+      overflow-y: auto;
+      max-height: 60vh;
+    }
+
+    .saved-word-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .saved-word-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Topic Glossary Table */
+    .glossary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .glossary-search {
+      flex: 1 1 240px;
+      max-width: 340px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .glossary-search:focus {
+      outline: 3px solid #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .glossary-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      text-align: left;
+    }
+
+    .glossary-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-table td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: top;
+    }
+
+    .glossary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .glossary-term {
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .glossary-def {
+      color: #475569;
+      font-size: 0.88rem;
+    }
+
+    .glossary-trans {
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .glossary-trans.hidden-trans {
+      display: none;
+    }
+
+    /* Interactive Vocabulary Game */
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn[aria-selected="true"],
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .game-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Match Game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .match-col {
+      display: grid;
+      gap: 0.55rem;
+      align-content: start;
+    }
+
+    .match-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .match-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .match-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #1e3a8a;
+    }
+
+    .match-card.matched {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .match-card.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    /* Quiz Game */
+    .quiz-prompt-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .quiz-term {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .quiz-opt {
+      appearance: none;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .quiz-summary {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    :root[data-theme="dark"] .match-card.selected {
+      background: #1e3a8a;
+      color: #eff6ff;
+    }
+
+    :root[data-theme="dark"] .match-card.matched,
+    :root[data-theme="dark"] .quiz-opt.correct {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #d1fae5;
+    }
+
+    :root[data-theme="dark"] .match-card.wrong,
+    :root[data-theme="dark"] .quiz-opt.wrong {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+
+    @media (max-width: 640px) {
+      .match-grid,
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.05rem;
+      }
+      .t-block {
+        padding: 0.7rem 0.75rem;
+      }
+      .glossary-table th:nth-child(2),
+      .glossary-table td:nth-child(2) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="chapter-badge">Kapittel 2 · s. 38–41</span>
+          <h1>Et godt samfunn – Lesestøtte</h1>
+        </div>
+        <div class="controls-right">
+          <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Mørkt tema</button>
+          <button type="button" class="btn" id="font-dec" aria-label="Mindre tekst">A−</button>
+          <button type="button" class="btn" id="font-inc" aria-label="Større tekst">A+</button>
+          <button type="button" class="btn" id="toggle-all-btn">Vis alle oversettelser</button>
+          <button type="button" class="btn btn-accent" id="open-wordlist-btn">
+            Min ordliste (<span id="saved-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div class="lang-bar" role="group" aria-label="Velg morsmål for oversettelse">
+        <span class="lang-label">Mitt språk:</span>
+        <button type="button" class="lang-pill" data-lang="uk" aria-pressed="true">Українська</button>
+        <button type="button" class="lang-pill" data-lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" class="lang-pill" data-lang="ti" aria-pressed="false">ትግርኛ</button>
+        <button type="button" class="lang-pill" data-lang="es" aria-pressed="false">Español</button>
+        <button type="button" class="lang-pill" data-lang="so" aria-pressed="false">Soomaali</button>
+        <button type="button" class="lang-pill" data-lang="tr" aria-pressed="false">Türkçe</button>
+        <button type="button" class="lang-pill" data-lang="ru" aria-pressed="false">Русский</button>
+        <button type="button" class="lang-pill" data-lang="rw" aria-pressed="false">Ikinyarwanda</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-banner">
+      <div>
+        <strong>Slik bruker du siden:</strong> Velg språket ditt øverst. Trykk på et <u>enkeltord</u> for å se oversettelse, eller trykk <strong>«Oversett»</strong> under et avsnitt. Skriv nye ord og svar på oppgave 1–6 i <strong>skriveboka di</strong>.
+      </div>
+      <nav class="page-nav" aria-label="Hopp til side">
+        <a href="#side-38">Side 38–39</a>
+        <a href="#side-40">Side 40 + Oppgaver</a>
+        <a href="#side-41">Side 41 (Oppsummering)</a>
+        <a href="#ordliste">Ordliste (begreper)</a>
+        <a href="#spill">Øv på begrepene</a>
+      </nav>
+    </div>
+
+    <!-- OPPSLAG 1: SIDE 38–39 (som i boka) -->
+    <section id="side-38" class="book-spread" aria-labelledby="h-side-38">
+      <!-- Side 38 (venstre) -->
+      <div class="book-page book-page-left">
+        <div>
+          <h2 id="h-side-38" class="book-heading">Samfunnet må hjelpe innbyggerne sine</h2>
+
+          <div class="t-block" data-block="p1">
+            <p class="no-text"></p>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+            </div>
+            <div class="translation-box"></div>
+          </div>
+
+          <div class="book-p38-middle">
+            <div class="book-photo-box" aria-label="Bilde på side 38 i heftet">
+              <img src="images/img-38-yard.jpg" alt="Luftegård i et fengsel med gjerde og sollys" loading="lazy" />
+              <div class="book-photo-caption">Luftegård i et fengsel (s. 38)</div>
+            </div>
+
+            <div>
+              <div class="t-block" data-block="p2">
+                <p class="no-text"></p>
+                <div class="t-block-header">
+                  <button type="button" class="mini-btn speak-btn">Les opp</button>
+                  <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+                </div>
+                <div class="translation-box"></div>
+              </div>
+
+              <div class="t-block" data-block="p3">
+                <p class="no-text"></p>
+                <div class="t-block-header">
+                  <button type="button" class="mini-btn speak-btn">Les opp</button>
+                  <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+                </div>
+                <div class="translation-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="book-subheading">Fakta hjelper oss å forstå lovbrytere</h3>
+
+          <div class="t-block" data-block="p4">
+            <p class="no-text"></p>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+            </div>
+            <div class="translation-box"></div>
+          </div>
+
+          <div class="t-block" data-block="facts">
+            <ul class="clean-list no-list"></ul>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+            </div>
+            <div class="translation-box"></div>
+          </div>
+        </div>
+
+        <footer class="book-footer">
+          <span class="book-footer-num">38</span>
+          <span>2 Et godt samfunn • Samfunnet må hjelpe innbyggerne sine</span>
+        </footer>
+      </div>
+
+      <!-- Side 39 (høyre – bildeside i boka) -->
+      <div class="book-page">
+        <div>
+          <div class="book-p39-grid" aria-label="Bilder på side 39 i heftet">
+            <div class="book-photo-box">
+              <img src="images/img-39-workshop.jpg" alt="Snekkerverksted i fengsel med instruktør og innsatt" loading="lazy" />
+              <div class="book-photo-caption"><strong>Snekkerverksted (s. 39):</strong> Jobbtrening og opplæring i fengsel.</div>
+            </div>
+
+            <div class="book-photo-box">
+              <img src="images/img-39-classroom.jpg" alt="Undervisning i gruppe med tavle" loading="lazy" />
+              <div class="book-photo-caption"><strong>Undervisning (s. 39):</strong> Opplæring i gruppe.</div>
+            </div>
+
+            <div class="book-photo-box">
+              <img src="images/img-39-shop.jpg" alt="Fengselsbutikk med varer laget av innsatte" loading="lazy" />
+              <div class="book-photo-caption"><strong>Fengselsbutikk (s. 39):</strong> Salg av varer de har laget.</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="book-footer">
+          <span>2 Et godt samfunn • Samfunnet må hjelpe innbyggerne sine</span>
+          <span class="book-footer-num">39</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- OPPSLAG 2: SIDE 40–41 (som i boka) -->
+    <div class="book-spread">
+      <!-- Side 40 (venstre) -->
+      <section id="side-40" class="book-page book-page-left" aria-labelledby="h-side-40">
+        <div>
+          <h2 id="h-side-40" class="book-heading">Samfunnet må hjelpe på flere måter</h2>
+
+          <div class="t-block" data-block="p5">
+            <p class="no-text"></p>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+            </div>
+            <div class="translation-box"></div>
+          </div>
+
+          <div class="t-block" data-block="ways">
+            <ul class="clean-list no-list"></ul>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+            </div>
+            <div class="translation-box"></div>
+          </div>
+
+          <div class="oppgaver-top">
+            <span class="oppgaver-qmark">?</span>
+            <span class="oppgaver-label">OPPGAVER</span>
+            <span class="oppgaver-rule"></span>
+            <span class="notebook-reminder">Skriv svarene i skriveboka</span>
+          </div>
+
+          <div class="tasks-box" style="margin-top: 0;">
+            <div class="task-group-title" style="margin-top: 0;">Let i teksten</div>
+
+            <div class="task-item t-block" data-block="q1">
+              <div class="no-text"></div>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+              </div>
+              <div class="translation-box"></div>
+            </div>
+
+            <div class="task-item t-block" data-block="q2">
+              <div class="no-text"></div>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+              </div>
+              <div class="translation-box"></div>
+            </div>
+
+            <div class="task-item t-block" data-block="q3">
+              <div class="no-text"></div>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+              </div>
+              <div class="translation-box"></div>
+            </div>
+
+            <div class="task-group-title">Snakk sammen</div>
+
+            <div class="task-item t-block" data-block="q4">
+              <div class="no-text"></div>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+              </div>
+              <div class="translation-box"></div>
+            </div>
+
+            <div class="task-item t-block" data-block="q5">
+              <div class="no-text"></div>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+              </div>
+              <div class="translation-box"></div>
+            </div>
+
+            <div class="task-item t-block" data-block="q6">
+              <div class="no-text"></div>
+              <div class="t-block-header">
+                <button type="button" class="mini-btn speak-btn">Les opp</button>
+                <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett spørsmål</button>
+              </div>
+              <div class="translation-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="book-footer">
+          <span class="book-footer-num">40</span>
+          <span>2 Et godt samfunn • Samfunnet må hjelpe innbyggerne sine</span>
+        </footer>
+      </section>
+
+      <!-- Side 41 (høyre) -->
+      <section id="side-41" class="book-page book-page-summary" aria-labelledby="h-side-41">
+        <div>
+          <h2 id="h-side-41" class="book-heading">Vi oppsummerer kapittelet</h2>
+
+          <div class="t-block" data-block="summary">
+            <ul class="clean-list no-list"></ul>
+            <div class="t-block-header">
+              <button type="button" class="mini-btn speak-btn">Les opp</button>
+              <button type="button" class="mini-btn trans-btn" aria-expanded="false">Oversett</button>
+            </div>
+            <div class="translation-box"></div>
+          </div>
+        </div>
+
+        <footer class="book-footer">
+          <span>2 Et godt samfunn • Vi oppsummerer kapittelet</span>
+          <span class="book-footer-num">41</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ORDLISTE (BEGREPER) -->
+    <section id="ordliste" class="card" aria-labelledby="h-ordliste">
+      <div class="page-header">
+        <h2 id="h-ordliste">Ordliste – viktige begreper i temaet</h2>
+        <span class="page-tag">Ordliste</span>
+      </div>
+
+      <div class="glossary-toolbar">
+        <input type="search" id="glossary-search" class="glossary-search" placeholder="Søk etter begrep..." aria-label="Søk i ordlisten" />
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+          <button type="button" class="btn" id="glossary-toggle-all" aria-pressed="true">Skjul oversettelser (øv selv)</button>
+        </div>
+      </div>
+
+      <div class="glossary-table-wrap">
+        <table class="glossary-table">
+          <thead>
+            <tr>
+              <th>Begrep (norsk)</th>
+              <th>Forklaring på norsk</th>
+              <th id="glossary-lang-col">Oversettelse</th>
+            </tr>
+          </thead>
+          <tbody id="glossary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ØV PÅ BEGREPENE (SPILL) -->
+    <section id="spill" class="card" aria-labelledby="h-spill">
+      <div class="page-header">
+        <h2 id="h-spill">Øv på begrepene</h2>
+        <span class="page-tag">Interaktiv øving</span>
+      </div>
+
+      <div class="game-controls">
+        <div class="segmented" role="tablist" aria-label="Velg spillmodus">
+          <button type="button" class="seg-btn" id="mode-match-btn" role="tab" aria-selected="true">Koble par (6 og 6)</button>
+          <button type="button" class="seg-btn" id="mode-quiz-btn" role="tab" aria-selected="false">Flervalgsquiz (10 spm)</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Velg språkretning">
+          <button type="button" class="seg-btn" id="dir-native-btn" aria-pressed="true">Norsk → Morsmål</button>
+          <button type="button" class="seg-btn" id="dir-norwegian-btn" aria-pressed="false">Norsk → Forklaring</button>
+        </div>
+      </div>
+
+      <!-- Modus 1: Koble par -->
+      <div id="game-match-panel">
+        <div class="game-status-bar">
+          <span id="match-progress">Koblet: 0 / 6</span>
+          <span id="match-feedback" style="color: var(--text-muted);">Velg et norsk begrep til venstre, og finn riktig betydning til høyre.</span>
+          <button type="button" class="btn btn-primary" id="match-new-btn">Ny runde</button>
+        </div>
+        <div class="match-grid">
+          <div class="match-col" id="match-left"></div>
+          <div class="match-col" id="match-right"></div>
+        </div>
+      </div>
+
+      <!-- Modus 2: Flervalgsquiz -->
+      <div id="game-quiz-panel" hidden>
+        <div class="game-status-bar">
+          <span id="quiz-progress">Spørsmål 1 / 10</span>
+          <span id="quiz-score">Riktig: 0</span>
+          <button type="button" class="btn btn-primary" id="quiz-restart-btn">Start på nytt</button>
+        </div>
+        <div id="quiz-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Word Translation Card -->
+  <div id="word-popover" class="word-popover" role="status" aria-live="polite">
+    <div class="popover-top">
+      <div>
+        <div class="popover-word" id="pop-word"></div>
+        <div class="popover-translation" id="pop-trans"></div>
+      </div>
+      <button type="button" class="close-x" id="pop-close" aria-label="Lukk">×</button>
+    </div>
+    <div class="popover-actions">
+      <button type="button" class="popover-btn" id="pop-speak">Hør ordet</button>
+      <button type="button" class="popover-btn save" id="pop-save">Lagre i min ordliste</button>
+      <a class="popover-btn" id="pop-gtrans" target="_blank" rel="noopener noreferrer">Google Oversetter ↗</a>
+    </div>
+  </div>
+
+  <!-- Saved Wordlist Dialog -->
+  <dialog id="wordlist-dialog" class="wordlist-dialog">
+    <div class="dialog-head">
+      <h3>Min ordliste (til skriveboka)</h3>
+      <button type="button" class="close-x" id="close-wordlist" aria-label="Lukk ordliste">×</button>
+    </div>
+    <div class="dialog-body" id="wordlist-body"></div>
+  </dialog>
+
+  <script>
+    const LANGS = {
+      uk: { name: "Українська (Ukrainsk)", gt: "uk", dir: "ltr" },
+      ar: { name: "العربية (Arabisk)", gt: "ar", dir: "rtl" },
+      ti: { name: "ትግርኛ (Tigrinia)", gt: "ti", dir: "ltr" },
+      es: { name: "Español (Spansk)", gt: "es", dir: "ltr" },
+      so: { name: "Soomaali (Somalisk)", gt: "so", dir: "ltr" },
+      tr: { name: "Türkçe (Tyrkisk)", gt: "tr", dir: "ltr" },
+      ru: { name: "Русский (Russisk)", gt: "ru", dir: "ltr" },
+      rw: { name: "Ikinyarwanda (Kinyarwanda)", gt: "rw", dir: "ltr" }
+    };
+
+    const BLOCKS = {
+      p1: {
+        type: "p",
+        no: "De som er i fengsel, skal komme ut igjen en dag. Vi vil at lovbrytere skal klare seg godt når de kommer ut. Derfor er det viktig at de kan få utdanning og jobbtrening i fengselet. Noen fengsler har også verksteder eller butikk hvor de kan lære nye ting og selge det de lager.",
+        tr: {
+          uk: "Ті, хто перебуває у в’язниці, одного дня вийдуть на волю. Ми хочемо, щоб правопорушники добре впоралися із життям після звільнення. Тому важливо, щоб у в’язниці вони могли отримати освіту та професійне навчання. Деякі в’язниці також мають майстерні або крамниці, де в’язні можуть навчатися новому і продавати те, що виготовляють.",
+          ar: "الأشخاص الموجودون في السجن سيخرجون يومًا ما. نريد أن يتمكن مخالفو القانون من تدبر أمورهم بشكل جيد عندما يخرجون. لذلك من المهم أن يحصلوا على التعليم والتدريب المهني في السجن. بعض السجون لديها أيضًا ورش عمل أو متجر حيث يمكنهم تعلم أشياء جديدة وبيع ما يصنعونه.",
+          ti: "እቶም ኣብ ቤት ማእሰርቲ ዘለዉ ሓደ መዓልቲ ክወጹ እዮም። ሕጊ ዝጠሓሱ ሰባት ምስ ወጹ ጽቡቕ ክነብሩ ንደሊ ኢና። ስለዚ ኣብ ቤት ማእሰርቲ ትምህርትን ስልጠና ስራሕን ክረኽቡ ኣገዳሲ እዩ። ገለ ኣብያተ ማእሰርቲ ሓደሽቲ ነገራት ዝመሃሩሉን ዝሰርሕዎ ዝሸጡሉን ናይ ኢደ-ጥበብ ቦታ ወይ ድኳን ኣለወን።",
+          es: "Quienes están en prisión saldrán algún día. Queremos que quienes han infringido la ley se desenvuelvan bien cuando salgan. Por eso es importante que puedan recibir educación y formación laboral en la cárcel. Algunas prisiones también tienen talleres o tiendas donde pueden aprender cosas nuevas y vender lo que fabrican.",
+          so: "Kuwa xabsiga ku jira maalin uun bay soo bixi doonaan. Waxaan rabnaa in dembiilayaashu si wanaagsan u noolaadaan marka ay soo baxaan. Sidaas darteed waxaa muhiim ah in ay xabsiga ka helaan waxbarasho iyo tababar shaqo. Xabsiyada qaarkood waxay leeyihiin aqoon-is-weydaarsiyo ama dukaan ay ku baran karaan waxyaabo cusub kuna iibin karaan waxa ay sameeyaan.",
+          tr: "Cezaevinde olanlar bir gün dışarı çıkacak. Suç işleyenlerin dışarı çıktıklarında hayatlarını iyi bir şekilde sürdürmelerini istiyoruz. Bu nedenle cezaevinde eğitim ve iş eğitimi alabilmeleri önemlidir. Bazı cezaevlerinde yeni şeyler öğrenebilecekleri ve yaptıklarını satabilecekleri atölyeler veya dükkanlar da vardır.",
+          ru: "Те, кто находится в тюрьме, однажды выйдут на свободу. Мы хотим, чтобы правонарушители хорошо справлялись с жизнью после освобождения. Поэтому важно, чтобы в тюрьме они могли получить образование и профессиональную подготовку. В некоторых тюрьмах также есть мастерские или магазины, где они могут учиться новому и продавать то, что делают.",
+          rw: "Abari muri gereza bazasohoka umunsi umwe. Turashaka ko abishe amategeko bazabasha kwibeshaho neza igihe bazaba basohotse. Ni yo mpamvu ari ngombwa ko bahabwa uburezi n'amahugurwa y'akazi muri gereza. Gereza zimwe na zimwe zifite n'amahugurirwa cyangwa amaduka aho bashobora kwiga ibintu bishya no kugurisha ibyo bakoze."
+        }
+      },
+      p2: {
+        type: "p",
+        no: "Det er også viktig at mennesker i fengsel får ha kontakt med familie og venner. Barn må få lov til å besøke foreldrene sine i fengselet.",
+        tr: {
+          uk: "Також важливо, щоб люди у в’язниці могли підтримувати зв’язок із родиною та друзями. Дітям має бути дозволено відвідувати своїх батьків у в’язниці.",
+          ar: "من المهم أيضًا أن يُسمح للأشخاص في السجن بالتواصل مع عائلاتهم وأصدقائهم. يجب السماح للأطفال بزيارة والديهم في السجن.",
+          ti: "ኣብ ቤት ማእሰርቲ ዘለዉ ሰባት ምስ ስድራቤቶምን ፈተውቶምን ርክብ ክህልዎም እውን ኣገዳሲ እዩ። ቆልዑ ንወለዶም ኣብ ቤት ማእሰርቲ ክበጽሑ ክፍቀደሎም ኣለዎ።",
+          es: "También es importante que las personas en prisión puedan mantener el contacto con su familia y amigos. Los niños deben poder visitar a sus padres en la cárcel.",
+          so: "Waxaa kale oo muhiim ah in dadka xabsiga ku jira ay la xiriiraan qoyskooda iyo asxaabtooda. Carruurta waa in loo oggolaadaa in ay waalidkood ku soo booqdaan xabsiga.",
+          tr: "Cezaevindeki insanların aileleri ve arkadaşlarıyla iletişim kurabilmeleri de önemlidir. Çocukların cezaevindeki ebeveynlerini ziyaret etmelerine izin verilmelidir.",
+          ru: "Также важно, чтобы люди в тюрьме могли поддерживать связь с семьёй и друзьями. Детям должно быть разрешено навещать своих родителей в тюрьме.",
+          rw: "Ni ngombwa kandi ko abantu bari muri gereza bagirana imikoranire n'umuryango ndetse n'inshuti. Abana bagomba kwemererwa gusura ababyeyi babo muri gereza."
+        }
+      },
+      p3: {
+        type: "p",
+        no: "Når lovbrytere kommer ut av fengselet, er det viktig at de får hjelp den første tiden.",
+        tr: {
+          uk: "Коли правопорушники виходять із в’язниці, важливо, щоб вони отримували допомогу в перший час.",
+          ar: "عندما يخرج مخالفو القانون من السجن، من المهم أن يحصلوا على المساعدة في الفترة الأولى.",
+          ti: "ሕጊ ዝጠሓሱ ሰባት ካብ ቤት ማእሰርቲ ምስ ወጹ፡ ኣብቲ ቀዳማይ እዋን ሓገዝ ክረኽቡ ኣገዳሲ እዩ።",
+          es: "Cuando los infractores salen de la cárcel, es importante que reciban ayuda durante el primer tiempo.",
+          so: "Marka dembiilayaashu ka soo baxaan xabsiga, waxaa muhiim ah in ay caawimaad helaan wakhtiga hore.",
+          tr: "Suç işleyenler cezaevinden çıktıklarında ilk zamanlarda yardım almaları önemlidir.",
+          ru: "Когда правонарушители выходят из тюрьмы, важно, чтобы они получали помощь в первое время.",
+          rw: "Igihe abishe amategeko basohotse muri gereza, ni ngombwa ko babona ubufasha mu gihe cya mbere."
+        }
+      },
+      p4: {
+        type: "p",
+        no: "Det er også viktig å hjelpe mennesker før de bryter loven. Mange trenger hjelp for å unngå problemer i livet. For at samfunnet kan hjelpe mennesker før de bryter loven, må samfunnet vite fakta om lovbrytere. Her er noen viktige fakta om lovbrytere i Norge:",
+        tr: {
+          uk: "Також важливо допомагати людям до того, як вони порушать закон. Багатьом потрібна допомога, щоб уникнути проблем у житті. Щоб суспільство могло допомогти людям до порушення закону, воно має знати факти про правопорушників. Ось кілька важливих фактів про правопорушників у Норвегії:",
+          ar: "من المهم أيضًا مساعدة الناس قبل أن يخالفوا القانون. يحتاج الكثيرون إلى المساعدة لتجنب المشاكل في الحياة. ولكي يتمكن المجتمع من مساعدة الناس قبل مخالفة القانون، يجب أن يعرف حقائق عن مخالفي القانون. إليك بعض الحقائق المهمة عن مخالفي القانون في النرويج:",
+          ti: "ሰባት ሕጊ ቅድሚ ምጥሓሶም ምሕጋዝ እውን ኣገዳሲ እዩ። ብዙሓት ኣብ ህይወት ጸገማት ንኸይገጥሞም ሓገዝ የድልዮም እዩ። ሕብረተሰብ ንሰባት ሕጊ ቅድሚ ምጥሓሶም ክሕግዝ እንተኾይኑ፡ ብዛዕባ ሕጊ ዝጥሕሱ ሰባት ሓቅታት ክፈልጥ ኣለዎ። ኣብ ኖርወይ ብዛዕባ ሕጊ ዝጥሕሱ ሰባት ገለ ኣገደስቲ ሓቅታት እዞም ዝስዕቡ እዮም፡",
+          es: "También es importante ayudar a las personas antes de que infrinjan la ley. Muchas necesitan ayuda para evitar problemas en la vida. Para que la sociedad pueda ayudar antes de que cometan un delito, debe conocer datos sobre los infractores. Aquí hay algunos datos importantes sobre los infractores en Noruega:",
+          so: "Waxaa kale oo muhiim ah in dadka la caawiyo ka hor inta aysan sharciga jebin. Dad badan waxay u baahan yihiin caawimaad si ay uga fogaadaan dhibaatooyinka nolosha. Si bulshadu u caawiso dadka ka hor inta aysan sharciga jebin, bulshadu waa in ay ogaataa xaqiiqooyinka ku saabsan dembiilayaasha. Waa kuwan qaar ka mid ah xaqiiqooyinka muhiimka ah ee ku saabsan dembiilayaasha Norway:",
+          tr: "İnsanlara kanunu çiğnemeden önce yardım etmek de önemlidir. Birçok kişi hayattaki sorunlardan kaçınmak için yardıma ihtiyaç duyar. Toplumun insanlara kanunu çiğnemeden önce yardım edebilmesi için suç işleyenler hakkındaki gerçekleri bilmesi gerekir. Norveç'teki suç işleyenler hakkında bazı önemli gerçekler şunlardır:",
+          ru: "Также важно помогать людям до того, как они нарушат закон. Многим нужна помощь, чтобы избежать проблем в жизни. Чтобы общество могло помочь людям до нарушения закона, оно должно знать факты о правонарушителях. Вот некоторые важные факты о правонарушителях в Норвегии:",
+          rw: "Ni ngombwa kandi gufasha abantu mbere y'uko bica amategeko. Benshi bakeneye ubufasha kugira ngo birinde ibibazo mu buzima. Kugira ngo umuryango ubashe gufasha abantu mbere y'uko bica amategeko, ugomba kumenya ukuri ku bishe amategeko. Dore amakuru y'ingenzi ku bishe amategeko muri Noruveje:"
+        }
+      },
+      facts: {
+        type: "list",
+        no: [
+          "De fleste som sitter i fengsel er menn. Bare 6 % av de innsatte er kvinner.",
+          "Mange lovbrytere er unge, mellom 18 og 30 år.",
+          "Mange lovbrytere er fattige.",
+          "Mange har ikke jobb, og de har lite eller ingen utdanning.",
+          "Flere har hatt en vanskelig barndom med vold og rusproblemer.",
+          "Noen lovbrytere er ensomme og føler seg utenfor.",
+          "Flere mennesker har prøvd å ta livet sitt i fengselet."
+        ],
+        tr: {
+          uk: [
+            "Більшість тих, хто сидить у в’язниці — чоловіки. Лише 6 % ув’язнених — жінки.",
+            "Багато правопорушників є молодими, віком від 18 до 30 років.",
+            "Багато правопорушників є бідними.",
+            "Багато хто не має роботи та має мало або взагалі не має освіти.",
+            "Багато з них мали важке дитинство з насильством і проблемами із залежністю.",
+            "Деякі правопорушники самотні й почуваються зайвими в суспільстві.",
+            "Кілька людей намагалися вкоротити собі віку у в’язниці."
+          ],
+          ar: [
+            "معظم المسجونين هم من الرجال. فقط 6% من النزلاء هن من النساء.",
+            "كثير من مخالفي القانون شباب، تتراوح أعمارهم بين 18 و30 عامًا.",
+            "كثير من مخالفي القانون فقراء.",
+            "كثيرون ليس لديهم عمل، ولديهم القليل من التعليم أو لا يملكون أي تعليم.",
+            "عانى العديد منهم من طفولة صعبة مع العنف ومشاكل المخدرات أو الكحول.",
+            "بعض مخالفي القانون يشعرون بالوحدة والتهميش.",
+            "حاول عدة أشخاص الانتحار في السجن."
+          ],
+          ti: [
+            "መብዛሕትኦም ኣብ ቤት ማእሰርቲ ዘለዉ ደቂ ተባዕትዮ እዮም። 6% ጥራይ ካብቶም እሱራት ደቂ ኣንስትዮ እየን።",
+            "ብዙሓት ሕጊ ዝጥሕሱ ሰባት መንእሰያት እዮም፡ ካብ 18 ክሳብ 30 ዓመት ዝዕድሚኦም።",
+            "ብዙሓት ሕጊ ዝጥሕሱ ሰባት ድኻታት እዮም።",
+            "ብዙሓት ስራሕ የብሎምን፡ ውሑድ ትምህርቲ ወይ ፈጺሞም ትምህርቲ የብሎምን።",
+            "ብዙሓት ዓመጽን ጸገም ኣልኮልን ሓሽሽን ዝመልኦ ኣጸጋሚ ቁልዕነት ኣሕሊፎም እዮም።",
+            "ገለ ሕጊ ዝጥሕሱ ሰባት ጽምዋ ይስምዖምን ካብ ሕብረተሰብ ተነጺሎም ይስምዖምን።",
+            "ብዙሓት ሰባት ኣብ ቤት ማእሰርቲ ህይወቶም ከጥፍኡ ፈቲኖም እዮም።"
+          ],
+          es: [
+            "La mayoría de las personas en prisión son hombres. Solo el 6 % de los reclusos son mujeres.",
+            "Muchos infractores son jóvenes, de entre 18 y 30 años.",
+            "Muchos infractores son pobres.",
+            "Muchos no tienen trabajo y tienen poca o ninguna educación.",
+            "Varios han tenido una infancia difícil con violencia y problemas de adicción.",
+            "Algunos infractores están solos y se sienten excluidos.",
+            "Varias personas han intentado quitarse la vida en prisión."
+          ],
+          so: [
+            "Inta badan dadka xabsiga ku jira waa rag. Kaliya 6 % maxaabiista waa haween.",
+            "Dembiilayaal badan waa dhallinyaro, da’doodu u dhexeyso 18 ilaa 30 sano.",
+            "Dembiilayaal badan waa sabool.",
+            "Qaar badan shaqo ma haystaan, waxbarashadooduna way yar tahay ama ma jirto.",
+            "Qaar badan waxay soo mareen carruurnimo adag oo ay ku jiraan rabshad iyo dhibaatooyin maandooriye.",
+            "Dembiilayaasha qaarkood waa cidlo waxayna dareemaan in laga saaray bulshada.",
+            "Dad badan ayaa isku dayay in ay naftooda dilaan iyagoo xabsiga ku jira."
+          ],
+          tr: [
+            "Cezaevinde bulunanların çoğu erkektir. Mahkumların sadece %6'sı kadındır.",
+            "Suç işleyenlerin çoğu 18 ila 30 yaşları arasındaki gençlerdir.",
+            "Suç işleyenlerin çoğu yoksuldur.",
+            "Birçoğunun işi yoktur ve çok az eğitimi vardır ya da hiç yoktur.",
+            "Birçoğu şiddet ve madde bağımlılığı sorunları içeren zor bir çocukluk geçirmiştir.",
+            "Bazı suç işleyenler yalnızdır ve kendilerini dışlanmış hissederler.",
+            "Cezaevinde birçok kişi intihara teşebbüs etmiştir."
+          ],
+          ru: [
+            "Большинство заключённых — мужчины. Лишь 6 % заключённых — женщины.",
+            "Многие правонарушители молоды, в возрасте от 18 до 30 лет.",
+            "Многие правонарушители бедны.",
+            "У многих нет работы, и у них мало или совсем нет образования.",
+            "У многих было трудное детство с насилием и проблемами с зависимостью.",
+            "Некоторые правонарушители одиноки и чувствуют себя отверженными.",
+            "Несколько человек пытались покончить с собой в тюрьме."
+          ],
+          rw: [
+            "Abenshi mu bari muri gereza ni abagabo. 6 % gusa by'imfungwa ni abagore.",
+            "Abenshi mu bica amategeko ni urubyiruko, hagati y'imyaka 18 na 30.",
+            "Abenshi mu bica amategeko ni abakene.",
+            "Benshi nta kazi bagira, kandi bafite uburezi buke cyangwa nta na bumwe.",
+            "Abenshi bagize ubwana bugoye burimo ihohoterwa n'ibibazo by'ibiyobyabwenge.",
+            "Bamwe mu bica amategeko bari bonyine kandi bumva bahejwe.",
+            "Abantu benshi bagerageje kwiyambura ubuzima muri gereza."
+          ]
+        }
+      },
+      p5: {
+        type: "p",
+        no: "For at mennesker skal ta gode valg i livet, må samfunnet hjelpe på flere måter:",
+        tr: {
+          uk: "Щоб люди робили правильний вибір у житті, суспільство має допомагати різними способами:",
+          ar: "لكي يتخذ الناس خيارات جيدة في الحياة، يجب على المجتمع المساعدة بعدة طرق:",
+          ti: "ሰባት ኣብ ህይወት ጽቡቕ ምርጫ ክገብሩ እንተኾይኖም፡ ሕብረተሰብ ብብዙሕ መገድታት ክሕግዝ ኣለዎ፡",
+          es: "Para que las personas tomen buenas decisiones en la vida, la sociedad debe ayudar de varias maneras:",
+          so: "Si dadku u qaataan go’aamo wanaagsan nolosha, bulshadu waa in ay siyaabo badan u caawiso:",
+          tr: "İnsanların hayatta doğru seçimler yapabilmesi için toplumun çeşitli şekillerde yardım etmesi gerekir:",
+          ru: "Чтобы люди делали правильный выбор в жизни, общество должно помогать разными способами:",
+          rw: "Kugira ngo abantu bahitemo neza mu buzima, umuryango ugomba gufasha mu buryo bwinshi:"
+        }
+      },
+      ways: {
+        type: "list",
+        no: [
+          "Ingen skal leve i fattigdom: Økonomisk hjelp og en lønn å leve av er viktig for at alle kan ha et godt liv og like muligheter.",
+          "Utdanning og jobb: Gratis utdanning og hjelp til å finne en jobb kan gi mennesker flere muligheter i livet.",
+          "Trygg barndom: Barn og unge må vokse opp i trygge hjem. Familier som har det vanskelig, må få hjelp. Barn som har det vanskelig på skolen, må få hjelp til å trives og lære.",
+          "Fritidsaktiviteter: Mange unge er ensomme og føler seg utenfor. Samfunnet må gi alle barn og unge mulighet til å gå på fritidsaktiviteter. Der kan de få trygge og gode venner."
+        ],
+        tr: {
+          uk: [
+            "Ніхто не повинен жити в бідності: фінансова допомога та гідна зарплата важливі, щоб усі могли жити добре й мати рівні можливості.",
+            "Освіта і робота: безкоштовна освіта та допомога з пошуком роботи дають людям більше можливостей у житті.",
+            "Безпечне дитинство: діти й молодь повинні рости в безпечних домівках. Сім’ї у складній ситуації мають отримувати допомогу. Дітям, яким важко в школі, потрібно допомагати, щоб їм було добре і вони могли вчитися.",
+            "Дозвілля: багато молодих людей самотні й почуваються поза колективом. Суспільство має дати всім дітям і молоді можливість відвідувати гуртки та секції. Там вони можуть знайти надійних і добрих друзів."
+          ],
+          ar: [
+            "لا ينبغي لأحد أن يعيش في فقر: المساعدة المالية والأجر الكافي للعيش مهمان ليحظى الجميع بحياة جيدة وفرص متساوية.",
+            "التعليم والعمل: التعليم المجاني والمساعدة في إيجاد عمل يمكن أن يمنحا الناس فرصًا أكثر في الحياة.",
+            "طفولة آمنة: يجب أن يكبر الأطفال والشباب في بيوت آمنة. العائلات التي تمر بظروف صعبة يجب أن تحصل على المساعدة. الأطفال الذين يواجهون صعوبات في المدرسة يجب مساعدتهم ليشعروا بالراحة ويتعلموا.",
+            "أنشطة وقت الفراغ: كثير من الشباب يشعرون بالوحدة والتهميش. يجب أن يمنح المجتمع جميع الأطفال والشباب فرصة المشاركة في أنشطة وقت الفراغ، حيث يمكنهم تكوين صداقات آمنة وجيدة."
+          ],
+          ti: [
+            "ዝኾነ ሰብ ኣብ ድኽነት ክነብር የብሉን፡ ኩሉ ሰብ ጽቡቕ ህይወትን ማዕረ ዕድላትን ምእንቲ ክህልዎ፡ ገንዘባዊ ሓገዝን ንመነባብሮ ዝኣክል ደሞዝን ኣገዳሲ እዩ።",
+            "ትምህርትን ስራሕን፡ ነጻ ትምህርትን ስራሕ ንምርካብ ዝግበር ሓገዝን ንሰባት ኣብ ህይወት ዝያዳ ዕድላት ክህቦም ይኽእል።",
+            "ውሑስ ቁልዕነት፡ ቆልዑን መንእሰያትን ኣብ ውሑስ ገዛ ክዓብዩ ኣለዎም። ጸገም ዘለወን ስድራቤታት ሓገዝ ክረኽባ ኣለወን። ኣብ ቤት ትምህርቲ ጸገም ዘለዎም ቆልዑ ደስ ኢልዎም ክመሃሩ ሓገዝ ክረኽቡ ኣለዎም።",
+            "ናይ ትርፊ ግዜ ንጥፈታት፡ ብዙሓት መንእሰያት ጽምዋ ይስምዖምን ተነጺሎም ይስምዖምን። ሕብረተሰብ ንኹሎም ቆልዑን መንእሰያትን ኣብ ናይ ትርፊ ግዜ ንጥፈታት ክሳተፉ ዕድል ክህቦም ኣለዎ። ኣብኡ ውሑሳትን ጽቡቓትን ኣዕሩኽ ክረኽቡ ይኽእሉ።"
+          ],
+          es: [
+            "Nadie debe vivir en la pobreza: la ayuda económica y un salario digno son importantes para que todos tengan una buena vida e igualdad de oportunidades.",
+            "Educación y trabajo: la educación gratuita y la ayuda para encontrar empleo pueden dar a las personas más oportunidades en la vida.",
+            "Infancia segura: los niños y jóvenes deben crecer en hogares seguros. Las familias con dificultades deben recibir ayuda. Los niños que tienen problemas en la escuela deben recibir apoyo para sentirse bien y aprender.",
+            "Actividades de ocio: muchos jóvenes están solos y se sienten excluidos. La sociedad debe dar a todos los niños y jóvenes la oportunidad de participar en actividades de tiempo libre, donde puedan hacer buenos amigos en un entorno seguro."
+          ],
+          so: [
+            "Qofna ma aha inuu saboolnimo ku noolaado: caawimaadda dhaqaalaha iyo mushahar lagu noolaan karo ayaa muhiim u ah in qof walba helo nolol wanaagsan iyo fursado siman.",
+            "Waxbarasho iyo shaqo: waxbarashada bilaashka ah iyo caawimaadda shaqo helidda waxay dadka siin karaan fursado badan oo nolosha ah.",
+            "Carruurnimo ammaan ah: carruurta iyo dhallinyaradu waa in ay ku koraan guryo ammaan ah. Qoysaska dhibaato ku jirta waa in la caawiyo. Carruurta dugsiga ku dhibtoonaysa waa in la caawiyo si ay ugu raaxaystaan waxna u bartaan.",
+            "Hawlaha wakhtiga firaaqada: dhallinyaro badan waa cidlo waxayna dareemaan in laga saaray bulshada. Bulshadu waa in ay dhammaan carruurta iyo dhallinyarada siiso fursad ay ku aadaan hawlaha wakhtiga firaaqada, halkaas oo ay ka heli karaan saaxiibbo wanaagsan oo ammaan ah."
+          ],
+          tr: [
+            "Kimse yoksulluk içinde yaşamamalıdır: herkesin iyi bir yaşama ve eşit fırsatlara sahip olabilmesi için ekonomik yardım ve geçinebilecek bir maaş önemlidir.",
+            "Eğitim ve iş: ücretsiz eğitim ve iş bulma yardımı insanlara hayatta daha fazla fırsat sunabilir.",
+            "Güvenli çocukluk: çocuklar ve gençler güvenli evlerde büyümelidir. Zor durumda olan ailelere yardım edilmelidir. Okulda zorluk yaşayan çocukların mutlu olması ve öğrenmesi için destek verilmelidir.",
+            "Boş zaman aktiviteleri: birçok genç yalnızdır ve kendini dışlanmış hisseder. Toplum tüm çocuklara ve gençlere boş zaman aktivitelerine katılma fırsatı vermelidir. Orada güvenli ve iyi arkadaşlar edinebilirler."
+          ],
+          ru: [
+            "Никто не должен жить в бедности: финансовая помощь и достойная зарплата важны для того, чтобы у всех была хорошая жизнь и равные возможности.",
+            "Образование и работа: бесплатное образование и помощь в поиске работы могут дать людям больше возможностей в жизни.",
+            "Безопасное детство: дети и молодёжь должны расти в безопасных домах. Семьям в трудной ситуации нужно помогать. Детям, которым трудно в школе, нужно помогать, чтобы им было комфортно и они могли учиться.",
+            "Досуг: многие молодые люди одиноки и чувствуют себя лишними. Общество должно дать всем детям и молодёжи возможность посещать кружки и секции. Там они смогут найти надёжных и хороших друзей."
+          ],
+          rw: [
+            "Nta muntu ugomba kuba mu bukene: ubufasha mu by'ubukungu n'umushahara utunga umuntu ni ingenzi kugira ngo bose bagire ubuzima bwiza n'amahirwe angana.",
+            "Uburezi n'akazi: uburezi ku buntu n'ubufasha mu gushaka akazi bishobora guha abantu amahirwe menshi mu buzima.",
+            "Ubwana burimo umutekano: abana n'urubyiruko bagomba gukurira mu ngo zitekanye. Imiryango ifite ibibazo igomba gufashwa. Abana bagorwa n'ishuri bagomba gufashwa kugira ngo bishime kandi bige.",
+            "Ibikorwa byo mu gihe cyo kuruhuka: urubyiruko rwinshi ruri rwonyine kandi rwumva rwahejwe. Umuryango ugomba guha abana n'urubyiruko bose amahirwe yo kwitabira ibikorwa byo kwidagadura, aho bashobora kubona inshuti nziza kandi zitekanye."
+          ]
+        }
+      },
+      q1: {
+        type: "p",
+        no: "1. Nevn noen fakta om lovbrytere i Norge.",
+        tr: {
+          uk: "1. Назвіть кілька фактів про правопорушників у Норвегії.",
+          ar: "1. اذكر بعض الحقائق عن مخالفي القانون في النرويج.",
+          ti: "1. ብዛዕባ ሕጊ ዝጥሕሱ ሰባት ኣብ ኖርወይ ገለ ሓቅታት ጥቐስ/ሲ።",
+          es: "1. Menciona algunos datos sobre los infractores en Noruega.",
+          so: "1. Sheeg qaar ka mid ah xaqiiqooyinka ku saabsan dembiilayaasha Norway.",
+          tr: "1. Norveç'teki suç işleyenler hakkında bazı gerçekleri sayın.",
+          ru: "1. Назовите некоторые факты о правонарушителях в Норвегии.",
+          rw: "1. Vuga amakuru amwe n'amwe ku bishe amategeko muri Noruveje."
+        }
+      },
+      q2: {
+        type: "p",
+        no: "2. Hvordan kan samfunnet hjelpe innbyggerne å ta gode valg i livet?",
+        tr: {
+          uk: "2. Як суспільство може допомогти громадянам робити правильний вибір у житті?",
+          ar: "2. كيف يمكن للمجتمع مساعدة المواطنين على اتخاذ خيارات جيدة في الحياة؟",
+          ti: "2. ሕብረተሰብ ንነበርቱ ኣብ ህይወት ጽቡቕ ምርጫ ክገብሩ ከመይ ጌሩ ክሕግዝ ይኽእል?",
+          es: "2. ¿Cómo puede la sociedad ayudar a los ciudadanos a tomar buenas decisiones en la vida?",
+          so: "2. Sidee ayay bulshadu u caawin kartaa muwaadiniinta si ay u qaataan go’aamo wanaagsan nolosha?",
+          tr: "2. Toplum, vatandaşların hayatta doğru seçimler yapmasına nasıl yardımcı olabilir?",
+          ru: "2. Как общество может помочь гражданам делать правильный выбор в жизни?",
+          rw: "2. Ni gute umuryango ushobora gufasha abaturage guhitamo neza mu buzima?"
+        }
+      },
+      q3: {
+        type: "p",
+        no: "3. Hvorfor får lovbrytere i fengsel tilbud om utdanning og jobbtrening når de er i fengsel?",
+        tr: {
+          uk: "3. Чому правопорушникам у в’язниці пропонують освіту та професійне навчання, поки вони перебувають у в’язниці?",
+          ar: "3. لماذا يحصل مخالفو القانون في السجن على عروض للتعليم والتدريب المهني أثناء وجودهم في السجن؟",
+          ti: "3. ሕጊ ዝጠሓሱ ሰባት ኣብ ቤት ማእሰርቲ ከለዉ ስለምንታይ ትምህርትን ስልጠና ስራሕን ይወሃቦም?",
+          es: "3. ¿Por qué se ofrece educación y formación laboral a los infractores mientras están en prisión?",
+          so: "3. Maxaa dembiilayaasha xabsiga ku jira loogu soo bandhigaa waxbarasho iyo tababar shaqo inta ay xabsiga ku jiraan?",
+          tr: "3. Cezaevindeki suçlulara neden cezaevindeyken eğitim ve iş eğitimi imkanı sunuluyor?",
+          ru: "3. Почему правонарушителям в тюрьме предлагают образование и профессиональную подготовку, пока они находятся в тюрьме?",
+          rw: "3. Kuki abishe amategeko bari muri gereza bahabwa uburezi n'amahugurwa y'akazi bakiri muri gereza?"
+        }
+      },
+      q4: {
+        type: "p",
+        no: "4. Hvorfor er det viktig at ungdommer har gode fritidsaktiviteter å gå til, tror du?",
+        tr: {
+          uk: "4. Як ти думаєш, чому важливо, щоб молодь мала гарні заняття у вільний час?",
+          ar: "4. لماذا تعتقد أنه من المهم أن يكون لدى الشباب أنشطة وقت فراغ جيدة يذهبون إليها؟",
+          ti: "4. መንእሰያት ጽቡቕ ናይ ትርፊ ግዜ ንጥፈታት ክህልዎም ስለምንታይ ኣገዳሲ ይመስለካ/ኪ?",
+          es: "4. ¿Por qué crees que es importante que los jóvenes tengan buenas actividades de tiempo libre?",
+          so: "4. Maxaad u malaynaysaa in ay muhiim u tahay in dhallinyaradu helaan hawlo wakhti firaaqo oo wanaagsan oo ay aadaan?",
+          tr: "4. Sence gençlerin gidebilecekleri iyi boş zaman aktivitelerine sahip olmaları neden önemlidir?",
+          ru: "4. Как ты думаешь, почему важно, чтобы у молодёжи были хорошие занятия в свободное время?",
+          rw: "4. Kuki utekereza ko ari ngombwa ko urubyiruko rugira ibikorwa byiza rwitabira mu gihe cyo kuruhuka?"
+        }
+      },
+      q5: {
+        type: "p",
+        no: "5. Hva synes du om at mennesker i fengsel i Norge kan ta utdanning og få jobbtrening?",
+        tr: {
+          uk: "5. Що ти думаєш про те, що люди у в’язницях Норвегії можуть здобувати освіту та проходити професійну підготовку?",
+          ar: "5. ما رأيك في أن الأشخاص في السجون في النرويج يمكنهم الحصول على التعليم والتدريب المهني؟",
+          ti: "5. ኣብ ኖርወይ ኣብ ቤት ማእሰርቲ ዘለዉ ሰባት ትምህርትን ስልጠና ስራሕን ክረኽቡ ምኽኣሎም እንታይ ይመስለካ/ኪ?",
+          es: "5. ¿Qué opinas de que las personas en prisión en Noruega puedan estudiar y recibir formación laboral?",
+          so: "5. Maxay kula tahay in dadka xabsiga ku jira ee Norway ay heli karaan waxbarasho iyo tababar shaqo?",
+          tr: "5. Norveç'te cezaevindeki insanların eğitim alabilmesi ve iş eğitimi görebilmesi hakkında ne düşünüyorsun?",
+          ru: "5. Что ты думаешь о том, что люди в тюрьмах Норвегии могут получать образование и профессиональную подготовку?",
+          rw: "5. Utekereza iki ku kuba abantu bari muri gereza muri Noruveje bashobora kwiga no guhabwa amahugurwa y'akazi?"
+        }
+      },
+      q6: {
+        type: "p",
+        no: "6. Hvorfor er det viktig at mennesker får hjelp den første tiden etter at de kommer ut av fengselet, tror du?",
+        tr: {
+          uk: "6. Як ти думаєш, чому важливо, щоб люди отримували допомогу в перший час після виходу з в’язниці?",
+          ar: "6. لماذا تعتقد أنه من المهم أن يحصل الناس على المساعدة في الفترة الأولى بعد خروجهم من السجن؟",
+          ti: "6. ሰባት ካብ ቤት ማእሰርቲ ምስ ወጹ ኣብቲ ቀዳማይ እዋን ሓገዝ ክረኽቡ ስለምንታይ ኣገዳሲ ይመስለካ/ኪ?",
+          es: "6. ¿Por qué crees que es importante que las personas reciban ayuda durante el primer tiempo después de salir de prisión?",
+          so: "6. Maxaad u malaynaysaa in ay muhiim u tahay in dadku caawimaad helaan wakhtiga hore ka dib marka ay ka soo baxaan xabsiga?",
+          tr: "6. Sence insanların cezaevinden çıktıktan sonraki ilk zamanlarda yardım almaları neden önemlidir?",
+          ru: "6. Как ты думаешь, почему важно, чтобы люди получали помощь в первое время после выхода из тюрьмы?",
+          rw: "6. Kuki utekereza ko ari ngombwa ko abantu babona ubufasha mu gihe cya mbere bamaze gusohoka muri gereza?"
+        }
+      },
+      summary: {
+        type: "list",
+        no: [
+          "Alle land har lover.",
+          "Lover er viktige regler laget av politikerne på Stortinget. Alle i Norge må følge dem.",
+          "Når noen bryter loven, er det et lovbrudd. En lovbryter er en person som har brutt en eller flere lover.",
+          "Eksempler på lovbrudd er tyveri, bruk og salg av narkotika, korrupsjon, vold, svindel, diskriminering og rasisme.",
+          "Dommere bestemmer hvilken straff en lovbryter skal få i en rettssak.",
+          "Eksempler på straff er bot, fengsel, samfunnsstraff og konfliktråd.",
+          "I Norge er det ikke dødsstraff. Den strengeste straffen er 21 år i fengsel.",
+          "De farligste lovbryterne får forvaring. Dommere bestemmer når lovbryteren kan komme ut av fengsel.",
+          "Personer i fengsel får hjelp til utdanning og jobbtrening. Vi vil at de skal klare seg bra og bli en del av samfunnet når de kommer ut av fengselet.",
+          "Det er viktig at samfunnet hjelper innbyggerne til å leve gode liv. Da bryter færre mennesker loven."
+        ],
+        tr: {
+          uk: [
+            "Усі країни мають закони.",
+            "Закони — це важливі правила, створені політиками у Стортингу (парламенті). Усі в Норвегії повинні їх дотримуватися.",
+            "Коли хтось порушує закон, це називається правопорушенням. Правопорушник — це людина, яка порушила один або кілька законів.",
+            "Прикладами правопорушень є крадіжка, вживання і продаж наркотиків, корупція, насильство, шахрайство, дискримінація та расизм.",
+            "Судді вирішують на суді, яке покарання отримає правопорушник.",
+            "Прикладами покарання є штраф, в’язниця, громадські роботи та рада примирення.",
+            "У Норвегії немає смертної кари. Найсуворіше покарання — 21 рік ув’язнення.",
+            "Найнебезпечніші правопорушники отримують превентивне утримання (forvaring). Судді вирішують, коли правопорушник може вийти з в’язниці.",
+            "Люди у в’язниці отримують допомогу в освіті та професійній підготовці. Ми хочемо, щоб вони добре впоралися і стали частиною суспільства після звільнення.",
+            "Важливо, щоб суспільство допомагало громадянам жити гідним життям. Тоді менше людей порушуватимуть закон."
+          ],
+          ar: [
+            "جميع الدول لديها قوانين.",
+            "القوانين هي قواعد مهمة يضعها السياسيون في البرلمان (Stortinget). يجب على الجميع في النرويج اتباعها.",
+            "عندما يخالف شخص القانون، فهذا يُسمى مخالفة قانونية (جريمة). ومخالف القانون هو شخص خالف قانونًا واحدًا أو أكثر.",
+            "من أمثلة مخالفات القانون: السرقة، وتعاطي وبيع المخدرات، والفساد، والعنف، والاحتيال، والتمييز، والعنصرية.",
+            "يقرر القضاة العقوبة التي سيحصل عليها مخالف القانون في المحاكمة.",
+            "من أمثلة العقوبات: الغرامة، والسجن، والخدمة المجتمعية، ومجلس الصلح (konfliktråd).",
+            "لا توجد عقوبة إعدام في النرويج. أشد عقوبة هي السجن لمدة 21 عامًا.",
+            "أخطر مخالفي القانون يحصلون على الاحتجاز الوقائي (forvaring). ويقرر القضاة متى يمكنهم الخروج من السجن.",
+            "يحصل السجناء على المساعدة في التعليم والتدريب المهني. نريدهم أن ينجحوا ويصبحوا جزءًا من المجتمع عندما يخرجون من السجن.",
+            "من المهم أن يساعد المجتمع المواطنين على عيش حياة جيدة. عندها يخالف عدد أقل من الناس القانون."
+          ],
+          ti: [
+            "ኩለን ሃገራት ሕግታት ኣለወን።",
+            "ሕግታት ብፖለቲከኛታት ኣብ ባይቶ (Stortinget) ዝተዳለዉ ኣገደስቲ ስርዓታት እዮም። ኣብ ኖርወይ ዘሎ ኩሉ ሰብ ክኽተሎም ኣለዎ።",
+            "ሓደ ሰብ ሕጊ እንተጥሒሱ፡ እዚ ምጥሓስ ሕጊ (lovbrudd) ይበሃል። ሕጊ ዝጥሕስ ሰብ (lovbryter) ሓደ ወይ ብዙሕ ሕጊ ዝጠሓሰ ሰብ እዩ።",
+            "ኣብነታት ምጥሓስ ሕጊ፡ ስርቂ፡ ኣጠቓቕማን መሸጣን ሓሽሽ፡ ብልሽውና፡ ዓመጽ፡ ምትላል፡ ኣድልዎን ዓሌታውነትን እዮም።",
+            "ዳያኑ ኣብ ቤት ፍርዲ ሓደ ሕጊ ዝጠሓሰ ሰብ እንታይ መቕጻዕቲ ከም ዝረክብ ይውስኑ።",
+            "ኣብነታት መቕጻዕቲ፡ መቕጻዕቲ ገንዘብ (bot)፡ ቤት ማእሰርቲ፡ ናይ ማሕበረሰብ ስራሕን ቤት ምኽሪ ዕርቅን እዮም።",
+            "ኣብ ኖርወይ ናይ ሞት መቕጻዕቲ የለን። እቲ ዝኸበደ መቕጻዕቲ 21 ዓመት ቤት ማእሰርቲ እዩ።",
+            "እቶም ኣዝዮም ሓደገኛታት ዝኾኑ ሰባት ቀጻዒ ማእሰርቲ (forvaring) ይወሃቦም። ዳያኑ መዓስ ካብ ቤት ማእሰርቲ ክወጹ ከም ዝኽእሉ ይውስኑ።",
+            "ኣብ ቤት ማእሰርቲ ዘለዉ ሰባት ናይ ትምህርትን ስልጠና ስራሕን ሓገዝ ይረኽቡ። ካብ ቤት ማእሰርቲ ምስ ወጹ ጽቡቕ ክነብሩን ክፋል ሕብረተሰብ ክኾኑን ንደሊ።",
+            "ሕብረተሰብ ንነበርቱ ጽቡቕ ህይወት ክነብሩ ምሕጋዙ ኣገዳሲ እዩ። ሽዑ ውሑዳት ሰባት ጥራይ እዮም ሕጊ ዝጥሕሱ።"
+          ],
+          es: [
+            "Todos los países tienen leyes.",
+            "Las leyes son normas importantes creadas por los políticos en el Parlamento (Stortinget). Todos en Noruega deben cumplirlas.",
+            "Cuando alguien infringe la ley, es un delito (lovbrudd). Un infractor es una persona que ha infringido una o más leyes.",
+            "Ejemplos de delitos son el robo, el consumo y la venta de drogas, la corrupción, la violencia, la estafa, la discriminación y el racismo.",
+            "Los jueces deciden qué castigo recibirá un infractor en un juicio.",
+            "Ejemplos de castigos son la multa, la prisión, el trabajo comunitario y la junta de conciliación.",
+            "En Noruega no hay pena de muerte. La pena más severa es de 21 años de prisión.",
+            "Los infractores más peligrosos reciben detención preventiva (forvaring). Los jueces deciden cuándo pueden salir de prisión.",
+            "Las personas en prisión reciben ayuda para estudiar y capacitarse laboralmente. Queremos que les vaya bien y formen parte de la sociedad al salir.",
+            "Es importante que la sociedad ayude a los ciudadanos a vivir buenas vidas. Así menos personas infringen la ley."
+          ],
+          so: [
+            "Dalalka oo dhan waxay leeyihiin sharciyo.",
+            "Sharciyadu waa xeerar muhiim ah oo ay dejiyeen siyaasiyiinta Baarlamaanka (Stortinget). Qof kasta oo Norway jooga waa inuu raaco.",
+            "Marka qof jebiyo sharciga, waa dembi (lovbrudd). Dembiile waa qof jebiyey hal sharci ama ka badan.",
+            "Tusaalooyinka dembiyada waxaa ka mid ah xatooyo, isticmaalka iyo iibinta maandooriyaha, musuqmaasuq, rabshad, khiyaano, takoorid iyo cunsuriyad.",
+            "Garsoorayaasha ayaa maxkamadda ku go'aamiya ciqaabta uu helayo dembiiluhu.",
+            "Tusaalooyinka ciqaabta waxaa ka mid ah ganaax lacageed, xabsi, shaqo bulsho iyo guddiga heshiisiinta.",
+            "Norway kama jiro dil toogasho ah. Ciqaabta ugu adag waa 21 sano oo xabsi ah.",
+            "Dembiilayaasha ugu khatarta badan waxay helaan xabsi ilaalinta bulshada (forvaring). Garsoorayaasha ayaa go'aamiya marka uu qofku ka bixi karo xabsiga.",
+            "Dadka xabsiga ku jira waxay helaan caawimaad waxbarasho iyo tababar shaqo. Waxaan rabnaa in ay si fiican u noolaadaan oo ay bulshada ka mid noqdaan marka ay xabsiga ka soo baxaan.",
+            "Waxaa muhiim ah in bulshadu ka caawiso muwaadiniinta in ay ku noolaadaan nolol wanaagsan. Markaas dad yar ayaa sharciga jebinaya."
+          ],
+          tr: [
+            "Tüm ülkelerin yasaları vardır.",
+            "Yasalar, Stortinget'teki (Parlamento) politikacılar tarafından yapılan önemli kurallardır. Norveç'teki herkes bunlara uymak zorundadır.",
+            "Birisi yasayı çiğnediğinde buna suç (lovbrudd) denir. Suçlu, bir veya daha fazla yasayı çiğnemiş kişidir.",
+            "Suç örnekleri arasında hırsızlık, uyuşturucu kullanımı ve satışı, yolsuzluk, şiddet, dolandırıcılık, ayrımcılık ve ırkçılık yer alır.",
+            "Hakimler bir mahkemede suçlunun hangi cezayı alacağına karar verir.",
+            "Ceza örnekleri arasında para cezası, hapis, toplum hizmeti ve uzlaştırma kurulu vardır.",
+            "Norveç'te ölüm cezası yoktur. En ağır ceza 21 yıl hapistir.",
+            "En tehlikeli suçlulara önleyici tutukluluk (forvaring) verilir. Suçlunun cezaevinden ne zaman çıkabileceğine hakimler karar verir.",
+            "Cezaevindeki kişiler eğitim ve iş eğitimi konusunda yardım alırlar. Cezaevinden çıktıklarında başarılı olmalarını ve toplumun bir parçası olmalarını istiyoruz.",
+            "Toplumun vatandaşların iyi bir yaşam sürmesine yardım etmesi önemlidir. O zaman daha az insan yasayı çiğner."
+          ],
+          ru: [
+            "Во всех странах есть законы.",
+            "Законы — это важные правила, созданные политиками в Стортинге (парламенте). Все в Норвегии должны им следовать.",
+            "Когда кто-то нарушает закон, это правонарушение. Правонарушитель — это человек, нарушивший один или несколько законов.",
+            "Примерами правонарушений являются кража, употребление и продажа наркотиков, коррупция, насилие, мошенничество, дискриминация и расизм.",
+            "Судьи решают в суде, какое наказание получит правонарушитель.",
+            "Примерами наказания являются штраф, тюрьма, общественные работы и совет примирения.",
+            "В Норвегии нет смертной казни. Самое строгое наказание — 21 год тюрьмы.",
+            "Самым опасным правонарушителям назначается превентивное содержание (forvaring). Судьи решают, когда правонарушитель может выйти из тюрьмы.",
+            "Люди в тюрьме получают помощь в образовании и профессиональной подготовке. Мы хотим, чтобы они хорошо справлялись и стали частью общества после освобождения.",
+            "Важно, чтобы общество помогало гражданам жить хорошей жизнью. Тогда меньше людей будут нарушать закон."
+          ],
+          rw: [
+            "Ibihugu byose bigira amategeko.",
+            "Amategeko ni amabwiriza y'ingenzi ashyirwaho n'abanyapolitiki mu Nteko Ishinga Amategeko (Stortinget). Buri wese muri Noruveje agomba kuyakurikiza.",
+            "Iyo umuntu yishe itegeko, biba ari icyaha (lovbrudd). Uwica amategeko ni umuntu wishe itegeko rimwe cyangwa menshi.",
+            "Ingero z'ibyaha ni ubujura, gukoresha no kugurisha ibiyobyabwenge, ruswa, ihohoterwa, uburiganya, ivangura n'irondaruhu.",
+            "Abacamanza bagena igihano uwishe amategeko agomba guhabwa mu rubanza.",
+            "Ingero z'ibihano ni ihazabu, gereza, imirimo nsimburagifungo n'inama y'ubwiyunge.",
+            "Muri Noruveje nta gihano cy'urupfu kibayo. Igihano gikomeye kurusha ibindi ni imyaka 21 muri gereza.",
+            "Abanyabyaha babi cyane bahabwa igifungo cyo kurinda umutekano (forvaring). Abacamanza ni bo bagena igihe ashobora gusohokera muri gereza.",
+            "Abantu bari muri gereza bahabwa ubufasha mu burezi n'amahugurwa y'akazi. Turashaka ko bazabaho neza kandi bakaba bamwe mu bagize umuryango igihe bazasohoka muri gereza.",
+            "Ni ngombwa ko umuryango ufasha abaturage kugira ubuzima bwiza. Icyo gihe abantu bake ni bo bica amategeko."
+          ]
+        }
+      }
+    };
+
+    // Curated key-word glossary (normalized lowercase lemma/form -> translations)
+    const GLOSSARY = {
+      "samfunnet": { uk: "суспільство", ar: "المجتمع", ti: "ሕብረተሰብ", es: "la sociedad", so: "bulshada", tr: "toplum", ru: "общество", rw: "umuryango" },
+      "samfunn": { uk: "суспільство", ar: "مجتمع", ti: "ሕብረተሰብ", es: "sociedad", so: "bulsho", tr: "toplum", ru: "общество", rw: "umuryango" },
+      "innbyggerne": { uk: "мешканці / громадяни", ar: "المواطنون / السكان", ti: "ነበርቲ / ዜጋታት", es: "los habitantes / ciudadanos", so: "muwaadiniinta / dadka deggan", tr: "vatandaşlar / sakinler", ru: "жители / граждане", rw: "abaturage" },
+      "fengsel": { uk: "в’язниця", ar: "السجن", ti: "ቤት ማእሰርቲ", es: "prisión / cárcel", so: "xabsi", tr: "cezaevi / hapishane", ru: "тюрьма", rw: "gereza" },
+      "fengselet": { uk: "в’язниця", ar: "السجن", ti: "ቤት ማእሰርቲ", es: "la prisión", so: "xabsiga", tr: "cezaevi", ru: "тюрьма", rw: "gereza" },
+      "fengsler": { uk: "в’язниці", ar: "سجون", ti: "ኣብያተ ማእሰርቲ", es: "prisiones", so: "xabsiyo", tr: "cezaevleri", ru: "тюрьмы", rw: "amagereza" },
+      "lovbrytere": { uk: "правопорушники", ar: "مخالفو القانون", ti: "ሕጊ ዝጥሕሱ ሰባት", es: "infractores", so: "dembiilayaal", tr: "suç işleyenler", ru: "правонарушители", rw: "abishe amategeko" },
+      "lovbryter": { uk: "правопорушник", ar: "مخالف القانون", ti: "ሕጊ ዝጥሕስ ሰብ", es: "infractor", so: "dembiile", tr: "suçlu", ru: "правонарушитель", rw: "uwishe amategeko" },
+      "lovbrudd": { uk: "правопорушення / злочин", ar: "مخالفة القانون / جريمة", ti: "ምጥሓስ ሕጊ", es: "delito / infracción", so: "dembi / sharci-jebin", tr: "suç / yasa ihlali", ru: "правонарушение", rw: "icyaha / kwica itegeko" },
+      "utdanning": { uk: "освіта", ar: "التعليم", ti: "ትምህርቲ", es: "educación", so: "waxbarasho", tr: "eğitim", ru: "образование", rw: "uburezi" },
+      "jobbtrening": { uk: "професійне навчання / практика", ar: "التدريب المهني", ti: "ስልጠና ስራሕ", es: "formación laboral", so: "tababar shaqo", tr: "iş eğitimi", ru: "профессиональная подготовка", rw: "amahugurwa y'akazi" },
+      "verksteder": { uk: "майстерні", ar: "ورش عمل", ti: "ናይ ኢደ-ጥበብ ቦታታት", es: "talleres", so: "aqoon-is-weydaarsiyo", tr: "atölyeler", ru: "мастерские", rw: "amahugurirwa" },
+      "besøke": { uk: "відвідувати", ar: "يزور", ti: "ምብጻሕ", es: "visitar", so: "booqasho", tr: "ziyaret etmek", ru: "навещать", rw: "gusura" },
+      "foreldrene": { uk: "батьки", ar: "الوالدين", ti: "ወለዲ", es: "los padres", so: "waalidka", tr: "ebeveynler", ru: "родители", rw: "ababyeyi" },
+      "familie": { uk: "родина / сім’я", ar: "العائلة", ti: "ስድራቤት", es: "familia", so: "qoys", tr: "aile", ru: "семья", rw: "umuryango" },
+      "unngå": { uk: "уникнути", ar: "تجنب", ti: "ምውጋድ / ምድሓን", es: "evitar", so: "ka fogaansho", tr: "kaçınmak", ru: "избежать", rw: "kwirinda" },
+      "problemer": { uk: "проблеми", ar: "مشاكل", ti: "ጸገማት", es: "problemas", so: "dhibaatooyin", tr: "sorunlar", ru: "проблемы", rw: "ibibazo" },
+      "fakta": { uk: "факти", ar: "حقائق", ti: "ሓቅታት", es: "datos / hechos", so: "xaqiiqooyin", tr: "gerçekler", ru: "факты", rw: "amakuru y'ukuri" },
+      "innsatte": { uk: "ув’язнені", ar: "النزلاء / المساجين", ti: "እሱራት", es: "reclusos / presos", so: "maxaabiista", tr: "mahkumlar", ru: "заключённые", rw: "imfungwa" },
+      "fattige": { uk: "бідні", ar: "فقراء", ti: "ድኻታት", es: "pobres", so: "sabool", tr: "yoksul", ru: "бедные", rw: "abakene" },
+      "fattigdom": { uk: "бідність", ar: "الفقر", ti: "ድኽነት", es: "pobreza", so: "saboolnimo", tr: "yoksulluk", ru: "бедность", rw: "ubukene" },
+      "barndom": { uk: "дитинство", ar: "الطفولة", ti: "ቁልዕነት", es: "infancia", so: "carruurnimo", tr: "çocukluk", ru: "детство", rw: "ubwana" },
+      "vanskelig": { uk: "важкий / складний", ar: "صعب", ti: "ኣጸጋሚ", es: "difícil", so: "adag", tr: "zor", ru: "трудный", rw: "bigoye" },
+      "vold": { uk: "насильство", ar: "العنف", ti: "ዓመጽ", es: "violencia", so: "rabshad", tr: "şiddet", ru: "насилие", rw: "ihohoterwa" },
+      "rusproblemer": { uk: "проблеми із залежністю", ar: "مشاكل المخدرات/الكحول", ti: "ጸገም ኣልኮልን ሓሽሽን", es: "problemas de adicción", so: "dhibaatooyinka maandooriyaha", tr: "madde bağımlılığı sorunları", ru: "проблемы с зависимостью", rw: "ibibazo by'ibiyobyabwenge" },
+      "ensomme": { uk: "самотні", ar: "يشعرون بالوحدة", ti: "ጽምዋ ዝስምዖም", es: "solos", so: "cidlo", tr: "yalnız", ru: "одинокие", rw: "bari bonyine" },
+      "utenfor": { uk: "відчувати себе зайвим / ізольованим", ar: "مهمش / معزول", ti: "ተነጺሉ ዝስምዖ", es: "excluido", so: "laga saaray bulshada", tr: "dışlanmış", ru: "отверженный / вне общества", rw: "bahejwe" },
+      "valg": { uk: "вибір", ar: "خيارات", ti: "ምርጫ", es: "decisiones / elecciones", so: "go'aamo", tr: "seçimler", ru: "выбор", rw: "amahitamo" },
+      "økonomisk": { uk: "фінансовий / економічний", ar: "اقتصادي / مالي", ti: "ገንዘባዊ / ቁጠባዊ", es: "económico", so: "dhaqaale", tr: "ekonomik / maddi", ru: "экономический / финансовый", rw: "mu by'ubukungu" },
+      "lønn": { uk: "зарплата", ar: "راتب / أجر", ti: "ደሞዝ", es: "salario", so: "mushahar", tr: "maaş", ru: "зарплата", rw: "umushahara" },
+      "muligheter": { uk: "можливості", ar: "فرص", ti: "ዕድላት", es: "oportunidades", so: "fursado", tr: "fırsatlar", ru: "возможности", rw: "amahirwe" },
+      "trygge": { uk: "безпечні", ar: "آمنة", ti: "ውሑሳት", es: "seguros", so: "ammaan ah", tr: "güvenli", ru: "безопасные", rw: "zitekanye / batekanye" },
+      "trives": { uk: "почуватися добре", ar: "يشعر بالراحة والازدهار", ti: "ደስ ምባል", es: "sentirse bien", so: "ku raaxaysasho", tr: "mutlu olmak / uyum sağlamak", ru: "чувствовать себя комфортно", rw: "kwishima" },
+      "fritidsaktiviteter": { uk: "дозвілля / гуртки", ar: "أنشطة وقت الفراغ", ti: "ናይ ትርፊ ግዜ ንጥፈታት", es: "actividades de tiempo libre", so: "hawlaha wakhtiga firaaqada", tr: "boş zaman aktiviteleri", ru: "досуг / кружки", rw: "ibikorwa byo mu gihe cyo kuruhuka" },
+      "lover": { uk: "закони", ar: "قوانين", ti: "ሕግታት", es: "leyes", so: "sharciyo", tr: "yasalar", ru: "законы", rw: "amategeko" },
+      "loven": { uk: "закон", ar: "القانون", ti: "ሕጊ", es: "la ley", so: "sharciga", tr: "yasa", ru: "закон", rw: "itegeko" },
+      "regler": { uk: "правила", ar: "قواعد", ti: "ስርዓታት", es: "normas / reglas", so: "xeerar", tr: "kurallar", ru: "правила", rw: "amabwiriza" },
+      "stortinget": { uk: "Стортинг (парламент Норвегії)", ar: "البرلمان النرويجي", ti: "ባይቶ ኖርወይ", es: "el Parlamento de Noruega", so: "Baarlamaanka Norway", tr: "Norveç Parlamentosu", ru: "парламент Норвегии", rw: "Inteko Ishinga Amategeko ya Noruveje" },
+      "tyveri": { uk: "крадіжка", ar: "سرقة", ti: "ስርቂ", es: "robo", so: "xatooyo", tr: "hırsızlık", ru: "кража", rw: "ubujura" },
+      "narkotika": { uk: "наркотики", ar: "مخدرات", ti: "ሓሽሽ", es: "drogas", so: "maandooriye", tr: "uyuşturucu", ru: "наркотики", rw: "ibiyobyabwenge" },
+      "korrupsjon": { uk: "корупція", ar: "فساد", ti: "ብልሽውና", es: "corrupción", so: "musuqmaasuq", tr: "yolsuzluk", ru: "коррупция", rw: "ruswa" },
+      "svindel": { uk: "шахрайство", ar: "احتيال", ti: "ምትላል", es: "estafa", so: "khiyaano", tr: "dolandırıcılık", ru: "мошенничество", rw: "uburiganya" },
+      "diskriminering": { uk: "дискримінація", ar: "تمييز", ti: "ኣድልዎ", es: "discriminación", so: "takoorid", tr: "ayrımcılık", ru: "дискриминация", rw: "ivangura" },
+      "rasisme": { uk: "расизм", ar: "عنصرية", ti: "ዓሌታውነት", es: "racismo", so: "cunsuriyad", tr: "ırkçılık", ru: "расизм", rw: "irondaruhu" },
+      "dommere": { uk: "судді", ar: "قضاة", ti: "ዳያኑ", es: "jueces", so: "garsoorayaal", tr: "hakimler", ru: "судьи", rw: "abacamanza" },
+      "straff": { uk: "покарання", ar: "عقوبة", ti: "መቕጻዕቲ", es: "castigo / pena", so: "ciqaab", tr: "ceza", ru: "наказание", rw: "igihano" },
+      "rettssak": { uk: "судовий процес", ar: "محاكمة", ti: "ቤት ፍርዲ / ክሲ", es: "juicio", so: "maxkamad", tr: "dava / mahkeme", ru: "судебный процесс", rw: "urubanza" },
+      "bot": { uk: "штраф", ar: "غرامة", ti: "መቕጻዕቲ ገንዘብ", es: "multa", so: "ganaax lacageed", tr: "para cezası", ru: "штраф", rw: "ihazabu" },
+      "samfunnsstraff": { uk: "громадські роботи", ar: "خدمة مجتمعية", ti: "ናይ ማሕበረሰብ ስራሕ", es: "trabajo comunitario", so: "shaqo bulsho", tr: "toplum hizmeti", ru: "общественные работы", rw: "imirimo nsimburagifungo" },
+      "konfliktråd": { uk: "рада примирення", ar: "مجلس الصلح", ti: "ቤት ምኽሪ ዕርቂ", es: "junta de conciliación", so: "guddiga heshiisiinta", tr: "uzlaştırma kurulu", ru: "совет примирения", rw: "inama y'ubwiyunge" },
+      "dødsstraff": { uk: "смертна кара", ar: "عقوبة الإعدام", ti: "ናይ ሞት መቕጻዕቲ", es: "pena de muerte", so: "dil toogasho", tr: "ölüm cezası", ru: "смертная казнь", rw: "igihano cy'urupfu" },
+      "forvaring": { uk: "превентивне утримання", ar: "احتجاز وقائي", ti: "ቀጻዒ ማእሰርቲ", es: "detención preventiva", so: "xabsi ilaalinta bulshada", tr: "önleyici tutukluluk", ru: "превентивное содержание", rw: "igifungo cyo kurinda umutekano" },
+      "tilbud": { uk: "пропозиція", ar: "عرض", ti: "ዕድል / ኣገልግሎት", es: "oferta", so: "soo bandhigid", tr: "imkan / teklif", ru: "предложение", rw: "amahirwe / gahunda" },
+      "gratis": { uk: "безкоштовно", ar: "مجاني", ti: "ብነጻ", es: "gratis / gratuito", so: "bilaash", tr: "ücretsiz", ru: "бесплатно", rw: "ku buntu" },
+      "strengeste": { uk: "найсуворіший", ar: "الأشد", ti: "ዝኸበደ", es: "más severo", so: "ugu adag", tr: "en ağır", ru: "самое строгое", rw: "gikomeye kurusha ibindi" },
+      "viktig": { uk: "важливо", ar: "مهم", ti: "ኣገዳሲ", es: "importante", so: "muhiim", tr: "önemli", ru: "важно", rw: "by'ingenzi" },
+      "hjelp": { uk: "допомога", ar: "مساعدة", ti: "ሓገዝ", es: "ayuda", so: "caawimaad", tr: "yardım", ru: "помощь", rw: "ubufasha" },
+      "hjelpe": { uk: "допомагати", ar: "يساعد", ti: "ምሕጋዝ", es: "ayudar", so: "caawin", tr: "yardım etmek", ru: "помогать", rw: "gufasha" },
+      "mennesker": { uk: "люди", ar: "الناس", ti: "ሰባት", es: "personas", so: "dad", tr: "insanlar", ru: "люди", rw: "abantu" },
+      "ungdommer": { uk: "молодь / підлітки", ar: "الشباب", ti: "መንእሰያት", es: "jóvenes", so: "dhallinyaro", tr: "gençler", ru: "молодёжь", rw: "urubyiruko" },
+      "unge": { uk: "молоді", ar: "شباب", ti: "መንእሰያት", es: "jóvenes", so: "dhallinyaro", tr: "gençler", ru: "молодые", rw: "urubyiruko" }
+    };
+
+    // State
+    let currentLang = localStorage.getItem("kombi_lang") || "uk";
+    if (!LANGS[currentLang]) currentLang = "uk";
+    let savedWords = JSON.parse(localStorage.getItem("kombi_words") || "[]");
+    let fontScale = 1;
+    let allOpen = false;
+    let activeWordObj = null;
+
+    // Render Norwegian text with clickable words
+    function renderClickableText(container, text) {
+      container.innerHTML = "";
+      // Split preserving whitespace and punctuation
+      const tokens = text.split(/([A-Za-zÆØÅæøå0-9\-]+)/g);
+      tokens.forEach((tok) => {
+        if (!tok) return;
+        if (/^[A-Za-zÆØÅæøå]+$/.test(tok)) {
+          const clean = tok.toLowerCase();
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-btn" + (GLOSSARY[clean] ? " has-glossary" : "");
+          btn.textContent = tok;
+          btn.dataset.word = tok;
+          btn.dataset.clean = clean;
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openWordPopover(tok, clean, btn);
+          });
+          container.appendChild(btn);
+        } else {
+          container.appendChild(document.createTextNode(tok));
+        }
+      });
+    }
+
+    function populateAllBlocks() {
+      document.querySelectorAll(".t-block").forEach((blockEl) => {
+        const id = blockEl.dataset.block;
+        const data = BLOCKS[id];
+        if (!data) return;
+
+        if (data.type === "p") {
+          const p = blockEl.querySelector(".no-text");
+          renderClickableText(p, data.no);
+        } else if (data.type === "list") {
+          const ul = blockEl.querySelector(".no-list");
+          ul.innerHTML = "";
+          data.no.forEach((item) => {
+            const li = document.createElement("li");
+            renderClickableText(li, item);
+            ul.appendChild(li);
+          });
+        }
+      });
+      updateAllTranslations();
+    }
+
+    function updateAllTranslations() {
+      const langMeta = LANGS[currentLang];
+      document.querySelectorAll(".t-block").forEach((blockEl) => {
+        const id = blockEl.dataset.block;
+        const data = BLOCKS[id];
+        const box = blockEl.querySelector(".translation-box");
+        if (!data || !box) return;
+
+        box.setAttribute("dir", langMeta.dir);
+        const tr = data.tr[currentLang];
+
+        if (data.type === "p") {
+          box.innerHTML = `<div class="translation-lang-tag">${langMeta.name}</div><div>${escapeHtml(tr)}</div>`;
+        } else if (data.type === "list") {
+          const itemsHtml = tr.map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+          box.innerHTML = `<div class="translation-lang-tag">${langMeta.name}</div><ul class="clean-list">${itemsHtml}</ul>`;
+        }
+      });
+
+      if (activeWordObj) {
+        refreshPopoverContent();
+      }
+      renderWordlist();
+      renderTopicGlossary();
+      if (typeof refreshGameLanguage === "function") {
+        refreshGameLanguage();
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Popover logic
+    const popover = document.getElementById("word-popover");
+    const popWord = document.getElementById("pop-word");
+    const popTrans = document.getElementById("pop-trans");
+    const popGtrans = document.getElementById("pop-gtrans");
+
+    function openWordPopover(rawWord, cleanWord, btnEl) {
+      document.querySelectorAll(".word-btn.active").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      activeWordObj = { raw: rawWord, clean: cleanWord };
+      refreshPopoverContent();
+      popover.classList.add("open");
+    }
+
+    function refreshPopoverContent() {
+      if (!activeWordObj) return;
+      const { raw, clean } = activeWordObj;
+      const langMeta = LANGS[currentLang];
+      popWord.textContent = raw;
+      popTrans.setAttribute("dir", langMeta.dir);
+
+      const entry = GLOSSARY[clean];
+      if (entry && entry[currentLang]) {
+        popTrans.textContent = entry[currentLang];
+      } else {
+        popTrans.textContent = "Trykk på «Google Oversetter» for å slå opp dette ordet.";
+      }
+
+      popGtrans.href = `https://translate.google.com/?sl=no&tl=${encodeURIComponent(langMeta.gt)}&text=${encodeURIComponent(raw)}&op=translate`;
+    }
+
+    document.getElementById("pop-close").addEventListener("click", () => {
+      popover.classList.remove("open");
+      document.querySelectorAll(".word-btn.active").forEach((b) => b.classList.remove("active"));
+      activeWordObj = null;
+    });
+
+    document.getElementById("pop-speak").addEventListener("click", () => {
+      if (activeWordObj) speakNorwegian(activeWordObj.raw);
+    });
+
+    document.getElementById("pop-save").addEventListener("click", () => {
+      if (!activeWordObj) return;
+      const { raw, clean } = activeWordObj;
+      const entry = GLOSSARY[clean];
+      const existing = savedWords.find((w) => w.clean === clean);
+      if (!existing) {
+        savedWords.push({
+          word: raw,
+          clean,
+          tr: entry ? entry : null
+        });
+        localStorage.setItem("kombi_words", JSON.stringify(savedWords));
+        updateSavedCount();
+        renderWordlist();
+      }
+      const saveBtn = document.getElementById("pop-save");
+      saveBtn.textContent = "Lagret";
+      setTimeout(() => {
+        saveBtn.textContent = "Lagre i min ordliste";
+      }, 1100);
+    });
+
+    // Speech synthesis
+    function speakNorwegian(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "nb-NO";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Per-block buttons
+    document.addEventListener("click", (e) => {
+      const transBtn = e.target.closest(".trans-btn");
+      if (transBtn) {
+        const block = transBtn.closest(".t-block");
+        const box = block.querySelector(".translation-box");
+        const isOpen = box.classList.toggle("open");
+        transBtn.setAttribute("aria-expanded", String(isOpen));
+        return;
+      }
+
+      const speakBtn = e.target.closest(".speak-btn");
+      if (speakBtn) {
+        const block = speakBtn.closest(".t-block");
+        const id = block.dataset.block;
+        const data = BLOCKS[id];
+        if (!data) return;
+        const fullText = data.type === "list" ? data.no.join(". ") : data.no;
+        speakNorwegian(fullText);
+      }
+    });
+
+    // Toggle all translations
+    const toggleAllBtn = document.getElementById("toggle-all-btn");
+    toggleAllBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      document.querySelectorAll(".t-block").forEach((block) => {
+        const box = block.querySelector(".translation-box");
+        const btn = block.querySelector(".trans-btn");
+        if (box && btn) {
+          box.classList.toggle("open", allOpen);
+          btn.setAttribute("aria-expanded", String(allOpen));
+        }
+      });
+      toggleAllBtn.textContent = allOpen ? "Skjul alle oversettelser" : "Vis alle oversettelser";
+    });
+
+    // Language pills
+    document.querySelectorAll(".lang-pill").forEach((pill) => {
+      pill.setAttribute("aria-pressed", String(pill.dataset.lang === currentLang));
+      pill.addEventListener("click", () => {
+        currentLang = pill.dataset.lang;
+        localStorage.setItem("kombi_lang", currentLang);
+        document.querySelectorAll(".lang-pill").forEach((p) => {
+          p.setAttribute("aria-pressed", String(p === pill));
+        });
+        updateAllTranslations();
+      });
+    });
+
+    // Font size controls
+    document.getElementById("font-inc").addEventListener("click", () => {
+      fontScale = Math.min(1.35, +(fontScale + 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+    document.getElementById("font-dec").addEventListener("click", () => {
+      fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+
+    // Wordlist modal
+    const wordlistDialog = document.getElementById("wordlist-dialog");
+    const wordlistBody = document.getElementById("wordlist-body");
+
+    function updateSavedCount() {
+      document.getElementById("saved-count").textContent = String(savedWords.length);
+    }
+
+    function renderWordlist() {
+      if (savedWords.length === 0) {
+        wordlistBody.innerHTML = `<p style="color: var(--text-muted); margin: 0;">Du har ikke lagret noen ord ennå. Trykk på et ord i teksten og velg <strong>«Lagre i min ordliste»</strong>, så kan du skrive dem inn i skriveboka di etterpå.</p>`;
+        return;
+      }
+      const langMeta = LANGS[currentLang];
+      wordlistBody.innerHTML = savedWords
+        .map((item, idx) => {
+          const translated = item.tr && item.tr[currentLang] ? item.tr[currentLang] : "—";
+          return `
+            <div class="saved-word-row">
+              <div>
+                <strong>${escapeHtml(item.word)}</strong>
+                <div dir="${langMeta.dir}" style="color: #166534; font-size: 0.95rem;">${escapeHtml(translated)}</div>
+              </div>
+              <button type="button" class="mini-btn remove-word-btn" data-idx="${idx}">Fjern</button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    wordlistBody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".remove-word-btn");
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      savedWords.splice(idx, 1);
+      localStorage.setItem("kombi_words", JSON.stringify(savedWords));
+      updateSavedCount();
+      renderWordlist();
+    });
+
+    document.getElementById("open-wordlist-btn").addEventListener("click", () => {
+      renderWordlist();
+      wordlistDialog.showModal();
+    });
+    document.getElementById("close-wordlist").addEventListener("click", () => {
+      wordlistDialog.close();
+    });
+    wordlistDialog.addEventListener("click", (e) => {
+      if (e.target === wordlistDialog) wordlistDialog.close();
+    });
+
+    // Topic Glossary (all key concepts from the chapter theme)
+    const TOPIC_GLOSSARY = [
+      {
+        term: "et samfunn",
+        def: "En gruppe mennesker som bor sammen i et land eller et område med felles lover og regler.",
+        tr: { uk: "суспільство", ar: "مجتمع", ti: "ሕብረተሰብ", es: "sociedad", so: "bulsho", tr: "toplum", ru: "общество", rw: "umuryango mugari" }
+      },
+      {
+        term: "en innbygger",
+        def: "En person som bor i et land, en by eller en kommune.",
+        tr: { uk: "мешканець / громадянин", ar: "مواطن / ساكن", ti: "ነባሪ / ዜጋ", es: "habitante / ciudadano", so: "muwaadin / qof deggan", tr: "sakin / vatandaş", ru: "житель / гражданин", rw: "umuturage" }
+      },
+      {
+        term: "en lov",
+        def: "En viktig regel laget av politikerne på Stortinget som alle må følge.",
+        tr: { uk: "закон", ar: "قانون", ti: "ሕጊ", es: "ley", so: "sharci", tr: "yasa / kanun", ru: "закон", rw: "itegeko" }
+      },
+      {
+        term: "Stortinget",
+        def: "Norges parlament, der politikerne lager nye lover og fjerner gamle.",
+        tr: { uk: "Стортинг (парламент Норвегії)", ar: "البرلمان النرويجي", ti: "ባይቶ ኖርወይ", es: "Parlamento de Noruega", so: "Baarlamaanka Norway", tr: "Norveç Parlamentosu", ru: "парламент Норвегии", rw: "Inteko Ishinga Amategeko ya Noruveje" }
+      },
+      {
+        term: "et lovbrudd",
+        def: "Når noen ikke følger loven.",
+        tr: { uk: "правопорушення / злочин", ar: "مخالفة القانون / جريمة", ti: "ምጥሓስ ሕጊ", es: "delito / infracción", so: "dembi / sharci-jebin", tr: "suç / yasa ihlali", ru: "правонарушение", rw: "icyaha / kwica itegeko" }
+      },
+      {
+        term: "en lovbryter",
+        def: "En person som har brutt en eller flere lover.",
+        tr: { uk: "правопорушник", ar: "مخالف القانون", ti: "ሕጊ ዝጥሕስ ሰብ", es: "infractor", so: "dembiile", tr: "suçlu", ru: "правонарушитель", rw: "uwishe amategeko" }
+      },
+      {
+        term: "en rettssak",
+        def: "Et møte i retten der dommere hører saken og bestemmer straffen.",
+        tr: { uk: "судовий процес", ar: "محاكمة", ti: "ቤት ፍርዲ / ክሲ", es: "juicio", so: "maxkamad", tr: "dava / mahkeme", ru: "судебный процесс", rw: "urubanza" }
+      },
+      {
+        term: "en dommer",
+        def: "En person som har studert jus og bestemmer i en rettssak.",
+        tr: { uk: "суддя", ar: "قاضٍ", ti: "ዳኛ", es: "juez", so: "garsoore", tr: "hakim", ru: "судья", rw: "umucamanza" }
+      },
+      {
+        term: "en straff",
+        def: "En reaksjon fra samfunnet når noen har brutt loven, for eksempel bot eller fengsel.",
+        tr: { uk: "покарання", ar: "عقوبة", ti: "መቕጻዕቲ", es: "castigo / pena", so: "ciqaab", tr: "ceza", ru: "наказание", rw: "igihano" }
+      },
+      {
+        term: "en bot",
+        def: "Penger man må betale til staten som straff for et mindre lovbrudd.",
+        tr: { uk: "штраф", ar: "غرامة", ti: "መቕጻዕቲ ገንዘብ", es: "multa", so: "ganaax lacageed", tr: "para cezası", ru: "штраф", rw: "ihazabu" }
+      },
+      {
+        term: "et fengsel",
+        def: "Et sted der lovbrytere må være som straff og mister friheten til å gå hvor de vil.",
+        tr: { uk: "в’язниця", ar: "سجن", ti: "ቤት ማእሰርቲ", es: "prisión / cárcel", so: "xabsi", tr: "cezaevi / hapishane", ru: "тюрьма", rw: "gereza" }
+      },
+      {
+        term: "en innsatt",
+        def: "En person som sitter i fengsel.",
+        tr: { uk: "ув’язнений / в’язень", ar: "نزيل / سجين", ti: "እሱር", es: "recluso / preso", so: "maxbuus", tr: "mahkum", ru: "заключённый", rw: "imfungwa" }
+      },
+      {
+        term: "samfunnsstraff",
+        def: "Når en lovbryter jobber uten lønn for samfunnet i stedet for å sitte i fengsel.",
+        tr: { uk: "громадські роботи", ar: "خدمة مجتمعية", ti: "ናይ ማሕበረሰብ ስራሕ", es: "trabajo comunitario", so: "shaqo bulsho", tr: "toplum hizmeti", ru: "общественные работы", rw: "imirimo nsimburagifungo" }
+      },
+      {
+        term: "konfliktråd",
+        def: "Et møte der lovbryteren og den som ble rammet blir enige om en løsning.",
+        tr: { uk: "рада примирення", ar: "مجلس الصلح", ti: "ቤት ምኽሪ ዕርቂ", es: "junta de conciliación", so: "guddiga heshiisiinta", tr: "uzlaştırma kurulu", ru: "совет примирения", rw: "inama y'ubwiyunge" }
+      },
+      {
+        term: "forvaring",
+        def: "En streng straff for farlige lovbrytere, der dommere bestemmer når de kan slippe ut.",
+        tr: { uk: "превентивне утримання", ar: "احتجاز وقائي", ti: "ቀጻዒ ማእሰርቲ", es: "detención preventiva", so: "xabsi ilaalinta bulshada", tr: "önleyici tutukluluk", ru: "превентивное содержание", rw: "igifungo cyo kurinda umutekano" }
+      },
+      {
+        term: "dødsstraff",
+        def: "Når en dommer bestemmer at en person må dø som straff (finnes ikke i Norge).",
+        tr: { uk: "смертна кара", ar: "عقوبة الإعدام", ti: "ናይ ሞት መቕጻዕቲ", es: "pena de muerte", so: "dil toogasho", tr: "ölüm cezası", ru: "смертная казнь", rw: "igihano cy'urupfu" }
+      },
+      {
+        term: "utdanning",
+        def: "Skole eller studier som gir kunnskap og kompetanse til å få jobb.",
+        tr: { uk: "освіта", ar: "التعليم", ti: "ትምህርቲ", es: "educación", so: "waxbarasho", tr: "eğitim", ru: "образование", rw: "uburezi" }
+      },
+      {
+        term: "jobbtrening",
+        def: "Opplæring og praksis i arbeidslivet for å klare en jobb.",
+        tr: { uk: "професійне навчання / практика", ar: "التدريب المهني", ti: "ስልጠና ስራሕ", es: "formación laboral", so: "tababar shaqo", tr: "iş eğitimi", ru: "профессиональная подготовка", rw: "amahugurwa y'akazi" }
+      },
+      {
+        term: "et verksted",
+        def: "Et rom eller en bygning der man lager eller reparerer ting.",
+        tr: { uk: "майстерня", ar: "ورشة عمل", ti: "ናይ ኢደ-ጥበብ ቦታ", es: "taller", so: "aqoon-is-weydaarsi", tr: "atölye", ru: "мастерская", rw: "ihuguriro / aho bakorera" }
+      },
+      {
+        term: "fattigdom",
+        def: "Å ha så lite penger at man ikke har råd til det man trenger for å leve godt.",
+        tr: { uk: "бідність", ar: "الفقر", ti: "ድኽነት", es: "pobreza", so: "saboolnimo", tr: "yoksulluk", ru: "бедность", rw: "ubukene" }
+      },
+      {
+        term: "økonomisk hjelp",
+        def: "Pengestøtte fra samfunnet til mennesker som ikke klarer seg selv.",
+        tr: { uk: "фінансова допомога", ar: "مساعدة مالية", ti: "ገንዘባዊ ሓገዝ", es: "ayuda económica", so: "caawimaad dhaqaale", tr: "maddi yardım", ru: "финансовая помощь", rw: "ubufasha mu by'ubukungu" }
+      },
+      {
+        term: "en lønn",
+        def: "Pengene man får betalt for å jobbe.",
+        tr: { uk: "зарплата", ar: "راتب / أجر", ti: "ደሞዝ", es: "salario", so: "mushahar", tr: "maaş", ru: "зарплата", rw: "umushahara" }
+      },
+      {
+        term: "ensomhet / å føle seg utenfor",
+        def: "Å være alene og føle at man ikke er en del av fellesskapet.",
+        tr: { uk: "самотність / почуватися зайвим", ar: "الوحدة / التهميش", ti: "ጽምዋ / ተነጺሉ ምስማዕ", es: "soledad / sentirse excluido", so: "cidlo / in laga saaray bulshada", tr: "yalnızlık / dışlanmışlık", ru: "одиночество / чувство отчуждённости", rw: "ubwigunge / kumva wahejwe" }
+      },
+      {
+        term: "fritidsaktiviteter",
+        def: "Idrett, musikk, klubber eller andre ting man gjør på fritiden.",
+        tr: { uk: "дозвілля / гуртки", ar: "أنشطة وقت الفراغ", ti: "ናይ ትርፊ ግዜ ንጥፈታት", es: "actividades de tiempo libre", so: "hawlaha wakhtiga firaaqada", tr: "boş zaman aktiviteleri", ru: "досуг / кружки", rw: "ibikorwa byo mu gihe cyo kuruhuka" }
+      },
+      {
+        term: "tyveri",
+        def: "Å stjele penger eller ting fra andre.",
+        tr: { uk: "крадіжка", ar: "سرقة", ti: "ስርቂ", es: "robo", so: "xatooyo", tr: "hırsızlık", ru: "кража", rw: "ubujura" }
+      },
+      {
+        term: "svindel",
+        def: "Å lure noen til å gi fra seg penger eller eiendeler.",
+        tr: { uk: "шахрайство", ar: "احتيال", ti: "ምትላል", es: "estafa", so: "khiyaano", tr: "dolandırıcılık", ru: "мошенничество", rw: "uburiganya" }
+      },
+      {
+        term: "korrupsjon",
+        def: "Når noen får penger eller gaver for å gi urettferdige fordeler til andre.",
+        tr: { uk: "корупція", ar: "فساد", ti: "ብልሽውና", es: "corrupción", so: "musuqmaasuq", tr: "yolsuzluk", ru: "коррупция", rw: "ruswa" }
+      },
+      {
+        term: "narkotika",
+        def: "Ulovlige rusmidler som cannabis, kokain og khat.",
+        tr: { uk: "наркотики", ar: "مخدرات", ti: "ሓሽሽ", es: "drogas", so: "maandooriye", tr: "uyuşturucu", ru: "наркотики", rw: "ibiyobyabwenge" }
+      },
+      {
+        term: "vold",
+        def: "Å slå, sparke, dytte eller true andre mennesker.",
+        tr: { uk: "насильство", ar: "العنف", ti: "ዓመጽ", es: "violencia", so: "rabshad", tr: "şiddet", ru: "насилие", rw: "ihohoterwa" }
+      },
+      {
+        term: "diskriminering",
+        def: "Når noen får dårligere muligheter på grunn av for eksempel religion, hudfarge, kjønn eller alder.",
+        tr: { uk: "дискримінація", ar: "تمييز", ti: "ኣድልዎ", es: "discriminación", so: "takoorid", tr: "ayrımcılık", ru: "дискриминация", rw: "ivangura" }
+      },
+      {
+        term: "rasisme",
+        def: "Å mene at noen er mindre verdt på grunn av nasjonalitet, kultur, hudfarge eller religion.",
+        tr: { uk: "расизм", ar: "عنصرية", ti: "ዓሌታውነት", es: "racismo", so: "cunsuriyad", tr: "ırkçılık", ru: "расизм", rw: "irondaruhu" }
+      }
+    ];
+
+    let showGlossaryTrans = true;
+    const glossarySearchEl = document.getElementById("glossary-search");
+    const glossaryTbody = document.getElementById("glossary-tbody");
+    const glossaryLangCol = document.getElementById("glossary-lang-col");
+    const glossaryToggleBtn = document.getElementById("glossary-toggle-all");
+
+    function renderTopicGlossary() {
+      const langMeta = LANGS[currentLang];
+      const query = (glossarySearchEl.value || "").trim().toLowerCase();
+      glossaryLangCol.textContent = langMeta.name;
+
+      const filtered = TOPIC_GLOSSARY.filter((item) => {
+        if (!query) return true;
+        const trText = (item.tr[currentLang] || "").toLowerCase();
+        return (
+          item.term.toLowerCase().includes(query) ||
+          item.def.toLowerCase().includes(query) ||
+          trText.includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        glossaryTbody.innerHTML = `<tr><td colspan="3" style="color: var(--text-muted); text-align: center; padding: 1.25rem;">Ingen begreper matchet søket.</td></tr>`;
+        return;
+      }
+
+      glossaryTbody.innerHTML = filtered
+        .map((item) => {
+          const transVal = item.tr[currentLang] || "—";
+          return `
+            <tr>
+              <td>
+                <div class="glossary-term">
+                  <span>${escapeHtml(item.term)}</span>
+                  <button type="button" class="mini-btn glossary-speak-btn" data-term="${escapeHtml(item.term)}">Les opp</button>
+                </div>
+              </td>
+              <td class="glossary-def">${escapeHtml(item.def)}</td>
+              <td>
+                <div class="glossary-trans ${showGlossaryTrans ? "" : "hidden-trans"}" dir="${langMeta.dir}">${escapeHtml(transVal)}</div>
+                ${showGlossaryTrans ? "" : `<button type="button" class="mini-btn glossary-reveal-btn">Oversett</button>`}
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    glossarySearchEl.addEventListener("input", renderTopicGlossary);
+
+    glossaryToggleBtn.addEventListener("click", () => {
+      showGlossaryTrans = !showGlossaryTrans;
+      glossaryToggleBtn.setAttribute("aria-pressed", String(showGlossaryTrans));
+      glossaryToggleBtn.textContent = showGlossaryTrans
+        ? "Skjul oversettelser (øv selv)"
+        : "Vis alle oversettelser";
+      renderTopicGlossary();
+    });
+
+    glossaryTbody.addEventListener("click", (e) => {
+      const speakBtn = e.target.closest(".glossary-speak-btn");
+      if (speakBtn) {
+        speakNorwegian(speakBtn.dataset.term);
+        return;
+      }
+      const revealBtn = e.target.closest(".glossary-reveal-btn");
+      if (revealBtn) {
+        const cell = revealBtn.parentElement;
+        const transDiv = cell.querySelector(".glossary-trans");
+        if (transDiv) transDiv.classList.remove("hidden-trans");
+        revealBtn.remove();
+      }
+    });
+
+    // Theme toggle (light / dark)
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      themeToggleBtn.textContent = isDark ? "Lyst tema" : "Mørkt tema";
+    }
+    const savedTheme = localStorage.getItem("kombi_theme");
+    const initialTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(initialTheme);
+    themeToggleBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("kombi_theme", next);
+      applyTheme(next);
+    });
+
+    // Interactive Game: Koble par + Flervalgsquiz
+    let gameMode = "match"; // "match" | "quiz"
+    let gameTarget = "native"; // "native" | "norwegian"
+
+    const modeMatchBtn = document.getElementById("mode-match-btn");
+    const modeQuizBtn = document.getElementById("mode-quiz-btn");
+    const dirNativeBtn = document.getElementById("dir-native-btn");
+    const dirNorwegianBtn = document.getElementById("dir-norwegian-btn");
+    const matchPanel = document.getElementById("game-match-panel");
+    const quizPanel = document.getElementById("game-quiz-panel");
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getTargetText(item) {
+      if (gameTarget === "native") {
+        return item.tr[currentLang] || item.def;
+      }
+      return item.def;
+    }
+
+    function getTargetDir() {
+      return gameTarget === "native" ? LANGS[currentLang].dir : "ltr";
+    }
+
+    // --- Match Game State ---
+    let matchItems = [];
+    let matchRightOrder = [];
+    let selectedLeftIdx = null;
+    let matchedSet = new Set();
+    let matchTries = 0;
+
+    function startMatchRound() {
+      matchItems = shuffleArr(TOPIC_GLOSSARY).slice(0, 6);
+      matchRightOrder = shuffleArr([0, 1, 2, 3, 4, 5]);
+      selectedLeftIdx = null;
+      matchedSet = new Set();
+      matchTries = 0;
+      renderMatchBoard();
+    }
+
+    function renderMatchBoard() {
+      const leftEl = document.getElementById("match-left");
+      const rightEl = document.getElementById("match-right");
+      const progressEl = document.getElementById("match-progress");
+      const feedbackEl = document.getElementById("match-feedback");
+      const dir = getTargetDir();
+
+      progressEl.textContent = `Koblet: ${matchedSet.size} / ${matchItems.length}`;
+      if (matchedSet.size === matchItems.length) {
+        feedbackEl.textContent = `Fullført på ${matchTries} forsøk. Trykk «Ny runde» for 6 nye begreper.`;
+      } else {
+        feedbackEl.textContent = "Velg et norsk begrep til venstre, og finn riktig betydning til høyre.";
+      }
+
+      leftEl.innerHTML = matchItems
+        .map((item, idx) => {
+          const isMatched = matchedSet.has(idx);
+          const isSelected = selectedLeftIdx === idx;
+          return `<button type="button" class="match-card ${isMatched ? "matched" : ""} ${isSelected ? "selected" : ""}" data-left="${idx}" ${isMatched ? "disabled" : ""}>${escapeHtml(item.term)}</button>`;
+        })
+        .join("");
+
+      rightEl.innerHTML = matchRightOrder
+        .map((origIdx) => {
+          const item = matchItems[origIdx];
+          const isMatched = matchedSet.has(origIdx);
+          return `<button type="button" class="match-card ${isMatched ? "matched" : ""}" dir="${dir}" data-right="${origIdx}" ${isMatched ? "disabled" : ""}>${escapeHtml(getTargetText(item))}</button>`;
+        })
+        .join("");
+    }
+
+    document.getElementById("match-left").addEventListener("click", (e) => {
+      const btn = e.target.closest(".match-card");
+      if (!btn || btn.disabled) return;
+      selectedLeftIdx = Number(btn.dataset.left);
+      renderMatchBoard();
+    });
+
+    document.getElementById("match-right").addEventListener("click", (e) => {
+      const btn = e.target.closest(".match-card");
+      if (!btn || btn.disabled || selectedLeftIdx === null) return;
+      const rightIdx = Number(btn.dataset.right);
+      matchTries++;
+
+      if (rightIdx === selectedLeftIdx) {
+        matchedSet.add(selectedLeftIdx);
+        selectedLeftIdx = null;
+        renderMatchBoard();
+      } else {
+        btn.classList.add("wrong");
+        const leftBtn = document.querySelector(`#match-left .match-card[data-left="${selectedLeftIdx}"]`);
+        if (leftBtn) leftBtn.classList.add("wrong");
+        setTimeout(() => {
+          selectedLeftIdx = null;
+          renderMatchBoard();
+        }, 450);
+      }
+    });
+
+    document.getElementById("match-new-btn").addEventListener("click", startMatchRound);
+
+    // --- Quiz Game State ---
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizMissed = [];
+    let quizAnswered = false;
+
+    function startQuiz() {
+      const pool = shuffleArr(TOPIC_GLOSSARY).slice(0, 10);
+      quizQuestions = pool.map((item) => {
+        const distractors = shuffleArr(TOPIC_GLOSSARY.filter((x) => x.term !== item.term)).slice(0, 3);
+        const options = shuffleArr([item, ...distractors]);
+        return { item, options };
+      });
+      quizIndex = 0;
+      quizScore = 0;
+      quizMissed = [];
+      quizAnswered = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const progressEl = document.getElementById("quiz-progress");
+      const scoreEl = document.getElementById("quiz-score");
+      const stageEl = document.getElementById("quiz-stage");
+      const dir = getTargetDir();
+
+      scoreEl.textContent = `Riktig: ${quizScore}`;
+
+      if (quizIndex >= quizQuestions.length) {
+        progressEl.textContent = `Ferdig (${quizQuestions.length} / ${quizQuestions.length})`;
+        const missedHtml = quizMissed.length === 0
+          ? `<p style="margin: 0.5rem 0 0; color: #16a34a; font-weight: 700;">Alt riktig! Du kan alle disse begrepene.</p>`
+          : `<p style="margin: 0.75rem 0 0.5rem; font-weight: 700;">Begreper du bør øve litt ekstra på:</p>
+             <ul class="clean-list" style="margin: 0;">
+               ${quizMissed.map((m) => `<li><strong>${escapeHtml(m.term)}</strong> – <span dir="${dir}">${escapeHtml(getTargetText(m))}</span></li>`).join("")}
+             </ul>`;
+
+        stageEl.innerHTML = `
+          <div class="quiz-summary">
+            <h3 style="margin: 0 0 0.35rem;">Resultat: ${quizScore} av ${quizQuestions.length} riktig</h3>
+            ${missedHtml}
+          </div>
+        `;
+        return;
+      }
+
+      progressEl.textContent = `Spørsmål ${quizIndex + 1} / ${quizQuestions.length}`;
+      const q = quizQuestions[quizIndex];
+
+      stageEl.innerHTML = `
+        <div class="quiz-prompt-box">
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);">Hva betyr dette begrepet?</div>
+            <div class="quiz-term">${escapeHtml(q.item.term)}</div>
+          </div>
+          <button type="button" class="btn" id="quiz-speak-btn">Les opp</button>
+        </div>
+        <div class="quiz-options">
+          ${q.options
+            .map(
+              (opt, idx) =>
+                `<button type="button" class="quiz-opt" dir="${dir}" data-opt="${idx}">${escapeHtml(getTargetText(opt))}</button>`
+            )
+            .join("")}
+        </div>
+        <div style="margin-top: 0.9rem; display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" hidden>Neste spørsmål</button>
+        </div>
+      `;
+
+      document.getElementById("quiz-speak-btn").addEventListener("click", () => speakNorwegian(q.item.term));
+    }
+
+    document.getElementById("quiz-stage").addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".quiz-opt");
+      if (optBtn && !quizAnswered) {
+        quizAnswered = true;
+        const q = quizQuestions[quizIndex];
+        const chosenIdx = Number(optBtn.dataset.opt);
+        const chosenItem = q.options[chosenIdx];
+        const isCorrect = chosenItem.term === q.item.term;
+
+        document.querySelectorAll("#quiz-stage .quiz-opt").forEach((b, i) => {
+          b.disabled = true;
+          if (q.options[i].term === q.item.term) {
+            b.classList.add("correct");
+          }
+        });
+
+        if (isCorrect) {
+          quizScore++;
+        } else {
+          optBtn.classList.add("wrong");
+          quizMissed.push(q.item);
+        }
+
+        document.getElementById("quiz-score").textContent = `Riktig: ${quizScore}`;
+        const nextBtn = document.getElementById("quiz-next-btn");
+        nextBtn.hidden = false;
+        nextBtn.textContent = quizIndex + 1 === quizQuestions.length ? "Se resultat" : "Neste spørsmål";
+        return;
+      }
+
+      if (e.target.id === "quiz-next-btn") {
+        quizIndex++;
+        quizAnswered = false;
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById("quiz-restart-btn").addEventListener("click", startQuiz);
+
+    // Mode & direction switching
+    modeMatchBtn.addEventListener("click", () => {
+      gameMode = "match";
+      modeMatchBtn.setAttribute("aria-selected", "true");
+      modeQuizBtn.setAttribute("aria-selected", "false");
+      matchPanel.hidden = false;
+      quizPanel.hidden = true;
+    });
+
+    modeQuizBtn.addEventListener("click", () => {
+      gameMode = "quiz";
+      modeMatchBtn.setAttribute("aria-selected", "false");
+      modeQuizBtn.setAttribute("aria-selected", "true");
+      matchPanel.hidden = true;
+      quizPanel.hidden = false;
+      if (quizQuestions.length === 0) startQuiz();
+    });
+
+    dirNativeBtn.addEventListener("click", () => {
+      gameTarget = "native";
+      dirNativeBtn.setAttribute("aria-pressed", "true");
+      dirNorwegianBtn.setAttribute("aria-pressed", "false");
+      refreshGameLanguage();
+    });
+
+    dirNorwegianBtn.addEventListener("click", () => {
+      gameTarget = "norwegian";
+      dirNativeBtn.setAttribute("aria-pressed", "false");
+      dirNorwegianBtn.setAttribute("aria-pressed", "true");
+      refreshGameLanguage();
+    });
+
+    function refreshGameLanguage() {
+      if (matchItems.length > 0) renderMatchBoard();
+      if (quizQuestions.length > 0) renderQuizQuestion();
+    }
+
+    // Init
+    populateAllBlocks();
+    updateSavedCount();
+    startMatchRound();
+  </script>
+</body>
+</html>
