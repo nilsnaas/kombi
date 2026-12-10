@@ -1361,14 +1361,15 @@
 
       <div class="lang-bar" role="group" aria-label="Velg morsmål for oversettelse">
         <span class="lang-label">Mitt språk:</span>
-        <button type="button" class="lang-pill" data-lang="uk" aria-pressed="true">Українська</button>
-        <button type="button" class="lang-pill" data-lang="ar" aria-pressed="false">العربية</button>
-        <button type="button" class="lang-pill" data-lang="ti" aria-pressed="false">ትግርኛ</button>
-        <button type="button" class="lang-pill" data-lang="es" aria-pressed="false">Español</button>
-        <button type="button" class="lang-pill" data-lang="so" aria-pressed="false">Soomaali</button>
-        <button type="button" class="lang-pill" data-lang="tr" aria-pressed="false">Türkçe</button>
-        <button type="button" class="lang-pill" data-lang="ru" aria-pressed="false">Русский</button>
-        <button type="button" class="lang-pill" data-lang="rw" aria-pressed="false">Ikinyarwanda</button>
+        <button type="button" class="lang-pill" data-lang="nb" aria-pressed="true">🇳🇴 Norsk</button>
+        <button type="button" class="lang-pill" data-lang="uk" aria-pressed="false">🇺🇦 Українська</button>
+        <button type="button" class="lang-pill" data-lang="ar" aria-pressed="false">🇸🇦 العربية</button>
+        <button type="button" class="lang-pill" data-lang="ti" aria-pressed="false">🇪🇷 ትግርኛ</button>
+        <button type="button" class="lang-pill" data-lang="es" aria-pressed="false">🇪🇸 Español</button>
+        <button type="button" class="lang-pill" data-lang="so" aria-pressed="false">🇸🇴 Soomaali</button>
+        <button type="button" class="lang-pill" data-lang="tr" aria-pressed="false">🇹🇷 Türkçe</button>
+        <button type="button" class="lang-pill" data-lang="ru" aria-pressed="false">🇷🇺 Русский</button>
+        <button type="button" class="lang-pill" data-lang="rw" aria-pressed="false">🇷🇼 Ikinyarwanda</button>
       </div>
     </div>
   </header>
@@ -1738,14 +1739,15 @@
 
   <script>
     const LANGS = {
-      uk: { name: "Українська (Ukrainsk)", gt: "uk", dir: "ltr" },
-      ar: { name: "العربية (Arabisk)", gt: "ar", dir: "rtl" },
-      ti: { name: "ትግርኛ (Tigrinia)", gt: "ti", dir: "ltr" },
-      es: { name: "Español (Spansk)", gt: "es", dir: "ltr" },
-      so: { name: "Soomaali (Somalisk)", gt: "so", dir: "ltr" },
-      tr: { name: "Türkçe (Tyrkisk)", gt: "tr", dir: "ltr" },
-      ru: { name: "Русский (Russisk)", gt: "ru", dir: "ltr" },
-      rw: { name: "Ikinyarwanda (Kinyarwanda)", gt: "rw", dir: "ltr" }
+      nb: { name: "🇳🇴 Norsk (standard)", gt: "no", dir: "ltr" },
+      uk: { name: "🇺🇦 Українська (Ukrainsk)", gt: "uk", dir: "ltr" },
+      ar: { name: "🇸🇦 العربية (Arabisk)", gt: "ar", dir: "rtl" },
+      ti: { name: "🇪🇷 ትግርኛ (Tigrinia)", gt: "ti", dir: "ltr" },
+      es: { name: "🇪🇸 Español (Spansk)", gt: "es", dir: "ltr" },
+      so: { name: "🇸🇴 Soomaali (Somalisk)", gt: "so", dir: "ltr" },
+      tr: { name: "🇹🇷 Türkçe (Tyrkisk)", gt: "tr", dir: "ltr" },
+      ru: { name: "🇷🇺 Русский (Russisk)", gt: "ru", dir: "ltr" },
+      rw: { name: "🇷🇼 Ikinyarwanda (Kinyarwanda)", gt: "rw", dir: "ltr" }
     };
 
     const BLOCKS = {
@@ -2229,8 +2231,8 @@
     };
 
     // State
-    let currentLang = localStorage.getItem("kombi_lang") || "uk";
-    if (!LANGS[currentLang]) currentLang = "uk";
+    let currentLang = localStorage.getItem("kombi_lang") || "nb";
+    if (!LANGS[currentLang]) currentLang = "nb";
     let savedWords = JSON.parse(localStorage.getItem("kombi_words") || "[]");
     let fontScale = 1;
     let allOpen = false;
@@ -2286,11 +2288,30 @@
 
     function updateAllTranslations() {
       const langMeta = LANGS[currentLang];
+      const isDefaultNo = currentLang === "nb";
+
+      const toggleAll = document.getElementById("toggle-all-btn");
+      if (toggleAll) {
+        toggleAll.hidden = isDefaultNo;
+      }
+
       document.querySelectorAll(".t-block").forEach((blockEl) => {
         const id = blockEl.dataset.block;
         const data = BLOCKS[id];
         const box = blockEl.querySelector(".translation-box");
+        const transBtn = blockEl.querySelector(".trans-btn");
         if (!data || !box) return;
+
+        if (transBtn) {
+          transBtn.hidden = isDefaultNo;
+        }
+
+        if (isDefaultNo) {
+          box.classList.remove("open");
+          box.innerHTML = "";
+          if (transBtn) transBtn.setAttribute("aria-expanded", "false");
+          return;
+        }
 
         box.setAttribute("dir", langMeta.dir);
         const tr = data.tr[currentLang];
@@ -2343,7 +2364,12 @@
       popTrans.setAttribute("dir", langMeta.dir);
 
       const entry = GLOSSARY[clean];
-      if (entry && entry[currentLang]) {
+      if (currentLang === "nb") {
+        const topicMatch = TOPIC_GLOSSARY.find((item) => item.term.toLowerCase().includes(clean));
+        popTrans.textContent = topicMatch
+          ? topicMatch.def
+          : "Norsk er valgt. Velg et annet språk øverst for å oversette.";
+      } else if (entry && entry[currentLang]) {
         popTrans.textContent = entry[currentLang];
       } else {
         popTrans.textContent = "Trykk på «Google Oversetter» for å slå opp dette ordet.";
@@ -2692,7 +2718,7 @@
 
       glossaryTbody.innerHTML = filtered
         .map((item) => {
-          const transVal = item.tr[currentLang] || "—";
+          const transVal = currentLang === "nb" ? item.def : (item.tr[currentLang] || "—");
           return `
             <tr>
               <td>
